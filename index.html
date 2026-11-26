@@ -141,6 +141,19 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
 .why-box summary{cursor:pointer;font-weight:600;font:600 15px Inter,system-ui,sans-serif}
 table.why{width:100%;font-size:14px;margin-top:6px}
 table.why td,table.why th{padding:5px 6px}
+.limits{margin-top:26px;border:1px solid var(--line);border-left:4px solid var(--mut);border-radius:6px;padding:14px 18px 4px;background:var(--pan)}
+.limits h3{margin-top:0}.limits p{font-size:15px;margin-top:0}
+.pnb{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;height:230px;margin-top:28px}
+.pnb .pb{position:relative;height:100%}
+.pnb .pb .c{position:absolute;left:0;right:0;min-height:2px}
+.pnb .pb .v{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pnb .z{position:absolute;left:0;right:0;border-top:1px solid var(--ink)}
+@media(max-width:600px){.pnb .v.hide{display:none}}
+.hb{display:grid;grid-template-columns:8.5em 1fr;gap:4px 10px;align-items:center;margin-top:18px;font-size:14px}
+.hb .lab{grid-row:span 2;font-weight:600;line-height:1.25}
+.hb .row{display:flex;align-items:center;gap:6px}
+.hb .bar{height:16px;min-width:2px}
+.hb .row span{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -169,7 +182,7 @@ table.why td,table.why th{padding:5px 6px}
 </div></header>
 
 <nav class="scroll" aria-label="Innhold">
-  <a href="#kort">Kort fortalt</a><a href="#fokus">Prioriteringer</a><a href="#topp5">Topp 5</a><a href="#budsjett">Kalkulator</a><a href="#da-og-na">Da og nå</a><a href="#velferd">Helse og tjenester</a><a href="#svakeste">Sikkerhetsnettet</a><a href="#innvandring">Innvandring</a><a href="#sloesing">Sløsing?</a><a href="#analyse">Analyse</a><a href="#metode">Metode</a>
+  <a href="#kort">Kort fortalt</a><a href="#fokus">Prioriteringer</a><a href="#topp5">Topp 5</a><a href="#budsjett">Kalkulator</a><a href="#da-og-na">Da og nå</a><a href="#opplevd">Opplevd</a><a href="#velferd">Helse og tjenester</a><a href="#svakeste">Sikkerhetsnettet</a><a href="#innvandring">Innvandring</a><a href="#sloesing">Sløsing?</a><a href="#analyse">Analyse</a><a href="#metode">Metode</a>
 </nav>
 
 <section class="band" id="kort" style="background:var(--pan)"><div class="wrap">
@@ -225,6 +238,14 @@ table.why td,table.why th{padding:5px 6px}
     <p class="note" style="margin:0"><b>Pensjonisten:</b> Kalkulatoren viser skatt og formuesskatt med samme pensjon i alle kolonner. Reguleringen av pensjonen kommer i tillegg: pensjonene hadde en realvekst på −2,5 % fra 2013 til 2021 og +2,2 % fra 2021 til 2026. For en pensjon på 325 000 kr tilsvarer det om lag −8 100 og +7 100 kr i året. Regnet med dette står pensjonisten omtrent på stedet hvil i Solberg-perioden (ca. −1 000 kr) og får om lag +12 000 kr i Støre-perioden. Kilde: Meld. St. 10 (2025–2026), tabell 3.1.[[meld10]]</p>
     <p class="note" style="margin:0"><b>Uføre:</b> Uføretrygden ble lagt om i 2015 og skattes siden som lønn. Derfor er 2015-reglene utgangspunktet her, ikke 2013. Uføretrygden følger grunnbeløpet og har fulgt lønnsveksten under begge regjeringene, så forskjellene kommer fra skatt.[[uforetrygd]] Det behovsprøvde barnetillegget er ikke regnet med; endringene i det står under Sikkerhetsnettet.</p>
   </div>
+  <div class="limits">
+    <h3>Dette viser ikke kalkulatoren</h3>
+    <div class="cols3">
+      <p><b>Vekst og atferd.</b> Kalkulatoren regner statisk: samme inntekt i alle kolonner, slik Finansdepartementet også gjør når skatteendringer beregnes.[[fd-konv]] Skattekommisjonen understreker at slike statiske beregninger ikke gir et fullstendig bilde av virkningene over tid, og venter at flere av forslagene dens vil gi høyere verdiskaping.[[nou26-virk]]</p>
+      <p><b>Hvor store vekstvirkningene er, er omstridt.</b> En utredning for regjeringen fant at formuesskatten ikke reduserte sysselsettingen i små og mellomstore bedrifter.[[frisch]] Forskere ved BI fant derimot at bedrifter investerte og vokste mindre når eierne måtte ta ut penger for å betale skatten.[[bi-form]] Ingen av studiene gir et beløp per husholdning, så slike virkninger er ikke regnet med.</p>
+      <p><b>Lønn, priser og renter.</b> Lønnsvekst, prisvekst og renteendringer er holdt utenfor, og det samme er at bedriftenes kostnader kan veltes over i prisene. Slike forhold har betydd mye for husholdningene de siste årene. Hvordan økonomien faktisk utviklet seg, står i <a href="#opplevd">Det folk faktisk opplevde</a>.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="band" id="da-og-na" style="background:var(--pan)"><div class="wrap">
@@ -246,6 +267,41 @@ table.why td,table.why th{padding:5px 6px}
     <thead><tr><th>Vedtak</th><th>Gruppe</th><th>Da det ble vedtatt</th><th>I dag (2026)</th></tr></thead>
     <tbody id="dana"></tbody>
   </table></div>
+</div></section>
+
+<section class="band" id="opplevd" style="border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2>Det folk faktisk opplevde: svak reallønnsvekst under begge, og et kraftig fall i 2022–2023</h2>
+  <p>Kalkulatoren viser hva reglene gjorde med alt annet likt. Men husholdningenes økonomi avhenger også av lønnsvekst, prisvekst og renter, som regjeringen bare delvis styrer. Her er utviklingen slik SSB har målt den. Hvilket mål man velger, påvirker svaret på hvem som «kom best ut».</p>
+  <div class="keys">
+    <div class="k-sol"><b>+0,6 % i året</b><span>reallønnsvekst 2014–2021, til sammen +4,6 %[[ssb-reall]]</span></div>
+    <div class="k-sto"><b>+0,4 % i året</b><span>reallønnsvekst 2022–2025, til sammen +1,8 %[[ssb-reall,nou26-5]]</span></div>
+    <div><b>−4,4 / −2,1 %</b><span>husholdningenes disponible realinntekt i 2022 og 2023[[ssb-dri23]]</span></div>
+    <div><b>+2,8 / +3,2 %</b><span>husholdningenes disponible realinntekt i 2024 og 2025[[nou26-5,ssb-dri25]]</span></div>
+  </div>
+  <div class="cols2" style="margin-top:22px">
+    <figure class="mini" style="background:var(--pan)">
+      <h3>Reallønnsvekst, prosent per år</h3>
+      <div class="pnb" id="ch-reall" role="img" aria-label="Reallønnsvekst 2014–2025"></div>
+      <figcaption class="note">Vekst i gjennomsnittlig årslønn fratrukket prisveksten (KPI). Blått: Solberg (2014–2021). Rødt: Støre (2022–2025). 2025 er foreløpig. Kilder: SSB, NOU 2026: 5.[[ssb-reall,nou26-5]]</figcaption>
+    </figure>
+    <figure class="mini" style="background:var(--pan)">
+      <h3>Median inntekt etter skatt, vekst per år</h3>
+      <div id="ch-median"></div>
+      <figcaption class="note">Median inntekt etter skatt per forbruksenhet i faste kroner. Solberg: gjennomsnitt per år 2013–2021. Støre: gjennomsnitt per år 2021–2024, som er siste tilgjengelige år. Renteutgifter er ikke trukket fra. Kilde: SSB.[[ssb-median]]</figcaption>
+    </figure>
+  </div>
+  <div class="cols2" style="margin-top:22px">
+    <div>
+      <h3>Hva tallene viser</h3>
+      <p><b>Reallønnen</b> har vokst svakt under begge. Under Solberg falt den i 2016, etter oljeprisfallet. Under Støre falt den i 2022 og 2023, da prisveksten var høy, og steg igjen i 2024 og 2025. Per år har reallønnen vokst litt mindre under Støre enn under Solberg.[[ssb-reall,nou26-5]] SSB oppsummerte i 2024 at det knapt hadde vært reallønnsvekst i Norge fra 2015 til 2023.[[ssb-reall23]]</p>
+      <p><b>Husholdningenes samlede kjøpekraft</b> i nasjonalregnskapet falt 4,4 % i 2022 og 2,1 % i 2023.[[ssb-dri23]] SSB pekte på høy prisvekst som den viktigste årsaken.[[ssb-real22]] Kjøpekraften økte igjen med 2,8 % i 2024 og 3,2 % i 2025.[[nou26-5]] Per innbygger var den i 2025 om lag tilbake på 2021-nivå.[[ssb-dri25]] Også under Solberg var det svake år: fra 2018 til 2020 falt den disponible realinntekten per innbygger.[[ssb-dri23]]</p>
+    </div>
+    <div>
+      <h3>Hvorfor målene spriker</h3>
+      <p><b>Median inntekt etter skatt</b> har vokst mer per år fra 2021 til 2024 enn fra 2013 til 2021, for alle husholdningstypene i figuren.[[ssb-median]] Dette målet ser på husholdningen i midten. Det trekker ikke fra renteutgifter, og renten steg kraftig fra 2022. Nasjonalregnskapet trekker fra renteutgiftene og ser på gjennomsnittet for alle husholdninger samlet.</p>
+      <p><b>Samlet:</b> Folk med boliglån har merket renteoppgangen og prisveksten i 2022–2023 godt, og det er riktig at mange ikke har opplevd noen opptur. Men fallet i 2022 skyldtes ifølge SSB først og fremst prisveksten, ikke skatte- og avgiftsvedtak.[[ssb-real22]] Hvem som kom best ut, avhenger av hvilket mål og hvilke år man ser på. Regjeringenes vedtak er det kalkulatoren viser.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="band" id="velferd"><div class="wrap">
@@ -520,6 +576,17 @@ table.why td,table.why th{padding:5px 6px}
         <li id="k-nou26"><a href="https://www.regjeringen.no/no/dokumenter/nou-2026-9/id3167167/">NOU 2026: 9 Skattekommisjonen</a></li>
         <li id="k-inkl"><a href="https://www.regjeringen.no/no/tema/arbeidsliv/Statlig-arbeidsgiverpolitikk/inkluderingsdugnaden/id2678301/">Regjeringen: inkluderingsdugnaden</a></li>
         <li id="k-funk"><a href="https://www.regjeringen.no/no/dokumenter/strategi-for-likestilling-av-personer-med-funksjonsnedsettelse-2026-2032/id3173804/">Strategi for likestilling av personer med funksjonsnedsettelse 2026–2032</a></li>
+        <li id="k-ssb-reall"><a href="https://www.ssb.no/statbank/table/09786/">SSB tabell 09786: lønn og reallønn 1970–2025</a></li>
+        <li id="k-nou26-5"><a href="https://www.regjeringen.no/no/dokumenter/nou-2026-5/id3155079/">NOU 2026: 5 Grunnlaget for inntektsoppgjørene 2026 (TBU)</a></li>
+        <li id="k-ssb-reall23"><a href="https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene/artikler/venter-reallonnsvekst-i-2024">SSB: Venter reallønnsvekst i 2024</a></li>
+        <li id="k-ssb-dri23"><a href="https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap-inntekts-og-kapitalregnskapet/artikler/lavere-kjopekraft-i-2023">SSB: Lavere kjøpekraft i 2023</a></li>
+        <li id="k-ssb-dri25"><a href="https://www.ssb.no/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/nasjonalregnskap-inntekts-og-kapitalregnskapet/artikler/husholdningenes-kjopekraft-okte-for-andre-ar-pa-rad">SSB: Husholdningenes kjøpekraft økte for andre år på rad</a></li>
+        <li id="k-ssb-real22"><a href="https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger/artikler/nedgang-i-husholdningenes-realinntekt">SSB: Nedgang i husholdningenes realinntekt (2022)</a></li>
+        <li id="k-ssb-median"><a href="https://www.ssb.no/statbank/table/14484/">SSB tabell 14484: median inntekt etter skatt per forbruksenhet, faste kroner</a></li>
+        <li id="k-fd-konv"><a href="https://www.regjeringen.no/contentassets/4555aa40fc5247de9473e99a5452fdfd/beregningskonvensjoner-2027.pdf">Finansdepartementet: beregningskonvensjoner 2027</a></li>
+        <li id="k-nou26-virk"><a href="https://www.regjeringen.no/no/dokumenter/nou-2026-9/id3167167/?ch=12">NOU 2026: 9, kap. 11: virkninger av Skattekommisjonens forslag</a></li>
+        <li id="k-frisch"><a href="https://www.regjeringen.no/no/aktuelt/utredning-om-formuesskattens-virkninger-for-sma-og-mellomstore-bedrifter-og-deres-eiere/id2767897/">Regjeringen: utredning om formuesskattens virkninger (Frischsenteret og NMBU)</a></li>
+        <li id="k-bi-form"><a href="https://www.bi.no/forskning/business-review/articles/2020/10/overselger-studie-om-formuesskatt/">BI: forskere om formuesskatt og investeringer</a></li>
       </ol>
 
 </div></section>
@@ -874,6 +941,18 @@ document.getElementById('slos').innerHTML=SLOS.map(g=>`<div class="gov ${g.gov}"
 
 drawTabs();drawForm();drawAll();
 }
+
+(function(){
+ const el=document.getElementById('ch-reall');const d=[[2014,0.8],[2015,0.4],[2016,-1.2],[2017,0.3],[2018,0.8],[2019,1.3],[2020,1.5],[2021,0.6],[2022,-1.0],[2023,-1.5],[2024,2.5],[2025,1.8,1]];
+ const lo=-2.2,hi=3.2,P=v=>(v-lo)/(hi-lo)*100,z=P(0);const f=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',');
+ el.innerHTML=d.map(([y,v,e],i)=>{const b=v>=0?z:P(v),h=Math.abs(v)/(hi-lo)*100;
+  const lab=v>=0?`bottom:calc(${b+h}% + 3px)`:`top:calc(${100-b}% + 3px)`;
+  return `<div class="pb" title="${y}: ${f(v)} %${e?' (foreløpig)':''}"><div class="c" style="bottom:${b}%;height:${h}%;background:${y<=2021?'var(--sol)':'var(--sto)'};${e?'opacity:.6':''}"></div><span class="v ${i%2?'hide':''}" style="${lab}">${f(v)}</span></div>`}).join('')+`<div class="z" style="bottom:${z}%"></div>`;
+ el.insertAdjacentHTML('afterend',`<div class="cyrs">${d.map(x=>`<span>'${String(x[0]).slice(2)}</span>`).join('')}</div>`);
+ const m=[['Alle husholdninger',0.36,1.68],['Par med barn 0–5 år',0.63,2.02],['Par med barn 6–17 år',0.55,1.46],['Aleneboende 67 år og over',0.37,2.38]];
+ const M=2.6,g=v=>'+'+v.toFixed(1).replace('.',',')+' %';
+ document.getElementById('ch-median').innerHTML=`<div class="hb">${m.map(([n,a,b])=>`<div class="lab">${n}</div><div class="row"><div class="bar" style="width:${a/M*100}%;background:var(--sol)"></div><span style="color:var(--sol)">${g(a)}</span></div><div class="row"><div class="bar" style="width:${b/M*100}%;background:var(--sto)"></div><span style="color:var(--sto)">${g(b)}</span></div>`).join('')}</div>`;
+})();
 
 // Kildehenvisninger: [[nøkkel,nøkkel]] i teksten blir klikkbare tall
 (function(){
