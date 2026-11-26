@@ -137,6 +137,10 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
 #fnpop .fn-b a{color:var(--sol)}
 #fnpop .fn-go{display:inline-block;margin-top:8px;font-size:13px;color:var(--mut)}
 #fnpop .fn-x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
+.why-box{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--bg)}
+.why-box summary{cursor:pointer;font-weight:600;font:600 15px Inter,system-ui,sans-serif}
+table.why{width:100%;font-size:14px;margin-top:6px}
+table.why td,table.why th{padding:5px 6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -160,7 +164,7 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
     </div>
     <div class="db" id="db"></div>
     <div class="db"><div></div><div class="axis" id="axis"></div><div></div></div>
-    <figcaption class="note">Endring i kroner per år sammenlignet med 2013-regler, for eksempelhusholdningene i kalkulatoren lenger ned. Endrer du tallene der, flytter punktene seg. For pensjonisten er 2013-reglene for skattefradrag, minstefradrag og trygdeavgift på pensjon tatt med.[[pens13]] Reguleringen av selve pensjonen er ikke med; se notatet under kalkulatoren. For uføre er 2015 utgangspunktet fordi uføretrygden ble lagt om det året.</figcaption>
+    <figcaption class="note">Endring i kroner per år sammenlignet med 2013-regler, for eksempelhusholdningene i kalkulatoren lenger ned. Endrer du tallene der, flytter punktene seg. For pensjonisten er 2013-reglene for skattefradrag, minstefradrag og trygdeavgift på pensjon tatt med.[[pens13]] Reguleringen av selve pensjonen er ikke med; se notatet under kalkulatoren. Strømstøtten er heller ikke med. For barnefamilier avhenger tallet mye av barnas alder. For uføre er 2015 utgangspunktet fordi uføretrygden ble lagt om det året.</figcaption>
   </figure>
 </div></header>
 
@@ -171,15 +175,15 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
 <section class="band" id="kort" style="background:var(--pan)"><div class="wrap">
   <div class="kick">Del 1 · Overblikk</div>
   <h2>Kort fortalt: hvem kom best ut, og hvorfor?</h2>
-  <p>Tallene er endringen i disponibel inntekt per år for eksempelhusholdningene i kalkulatoren, med standardverdiene. De viser bare det vi har kunnet regne på: skatt, ytelser, barnehage- og SFO-priser og strømstøtte. Resten av siden forklarer hva som ligger bak, og hva som ikke lar seg måle i kroner.</p>
+  <p>Tallene er endringen i disponibel inntekt per år for eksempelhusholdningene i kalkulatoren, med standardverdiene. De viser bare det vi har kunnet regne på: skatt, ytelser og barnehage- og SFO-priser. Strømstøtten er holdt utenfor, fordi strømkrisen kom etter at Solberg gikk av og ikke gir et rettferdig sammenligningsgrunnlag. Resten av siden forklarer hva som ligger bak, og hva som ikke lar seg måle i kroner.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Gruppe</th><th class="th-sol">Solberg 2013–2021</th><th class="th-sto">Støre 2021–2026</th><th>Det viktigste utenom lommeboka</th></tr></thead>
     <tbody>
-      <tr><td><b>1. Barnefamilier</b></td><td>Om lag +6 000 kr. Lavere skatt, men svakere rentefradrag og dyrere barnehage.[[sats13,makspris]]</td><td>Om lag +69 000 kr. Billigere barnehage og SFO og høyere barnetrygd.[[makspris,sfo,navbt]]</td><td>Barnefattigdommen økte til 2020 og har falt noe siden.[[lavinnt24]] Flere voksne i skole og barnehage etter normene fra 2018.[[larernorm]]</td></tr>
-      <tr><td><b>2. Pensjonister</b></td><td>Om lag +7 000 kr, mest fra lavere formuesskatt. Med svak regulering av pensjonen omtrent uendret.[[meld10]]</td><td>Om lag +9 000 kr, og rundt +16 000 kr med reguleringen. Formuende betaler mer.[[meld10,sats26]]</td><td>Minstepensjonen fikk om lag lik realvekst under begge. Høyere grunnpensjon for gifte under Solberg.[[meld10,grunnp]]</td></tr>
-      <tr><td><b>3. Unge</b></td><td>Om lag +7 700 kr. Lavere skatt og større BSU, men strengere boliglån.[[bsu]]</td><td>Om lag +4 800 kr. Lavere skatt, men halvert BSU-fradrag.[[bsu]]</td><td>Renten og boligprisene har betydd mer enn vedtakene. Flere unge uføre fram til 2020.[[ungufore]]</td></tr>
-      <tr><td><b>4. Næringsdrivende</b></td><td>Enkeltpersonforetak om lag +8 100 kr. AS-eier med formue om lag +99 000 kr.</td><td>Enkeltpersonforetak om lag +19 100 kr. AS-eier om lag −99 000 kr.</td><td>Lavere selskapsskatt ligger fast. Høyere formues- og utbytteskatt under Støre.[[sats22,sats26]]</td></tr>
-      <tr><td><b>5. Uføre</b></td><td>Om lag +3 500 kr (fra 2015). Tak på barnetillegget og karensår i AAP.[[btufore,aapnav]]</td><td>Om lag +7 200 kr. Taket og karensåret er fjernet.[[btufore,karens]]</td><td>Uføretrygden følger lønnsveksten under begge. Forskjellen ligger mest i regelverket.[[uforetrygd]]</td></tr>
+      <tr><td><b>1. Barnefamilier</b></td><td>Om lag +5 000 til +10 000 kr, avhengig av barnas alder. Lavere skatt, men svakere rentefradrag og dyrere barnehage.[[sats13,makspris]]</td><td>Om lag +25 000 kr med to barn over 10 år, og opptil +64 000 kr med ett i barnehage og ett i SFO. Billigere barnehage og SFO og høyere barnetrygd.[[makspris,sfo,navbt]]</td><td>Barnefattigdommen økte til 2020 og har falt noe siden.[[lavinnt24]] Flere voksne i skole og barnehage etter normene fra 2018.[[larernorm]]</td></tr>
+      <tr><td><b>2. Pensjonister</b></td><td>Om lag +7 000 kr, mest fra lavere formuesskatt. Med svak regulering av pensjonen omtrent uendret.[[meld10]]</td><td>Om lag +5 000 kr, og rundt +12 000 kr med reguleringen. Formuende betaler mer.[[meld10,sats26]]</td><td>Minstepensjonen fikk om lag lik realvekst under begge. Høyere grunnpensjon for gifte under Solberg.[[meld10,grunnp]]</td></tr>
+      <tr><td><b>3. Unge</b></td><td>Om lag +7 700 kr. Lavere skatt og større BSU, men strengere boliglån.[[bsu]]</td><td>Om lag +2 400 kr. Lavere skatt, men halvert BSU-fradrag.[[bsu]]</td><td>Renten og boligprisene har betydd mer enn vedtakene. Flere unge uføre fram til 2020.[[ungufore]]</td></tr>
+      <tr><td><b>4. Næringsdrivende</b></td><td>Enkeltpersonforetak om lag +8 100 kr. AS-eier med formue om lag +99 000 kr.</td><td>Enkeltpersonforetak om lag +14 300 kr. AS-eier om lag −99 000 kr.</td><td>Lavere selskapsskatt ligger fast. Høyere formues- og utbytteskatt under Støre.[[sats22,sats26]]</td></tr>
+      <tr><td><b>5. Uføre</b></td><td>Om lag +3 500 kr (fra 2015). Tak på barnetillegget og karensår i AAP.[[btufore,aapnav]]</td><td>Om lag +4 200 kr. Taket og karensåret er fjernet.[[btufore,karens]]</td><td>Uføretrygden følger lønnsveksten under begge. Forskjellen ligger mest i regelverket.[[uforetrygd]]</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -218,8 +222,8 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
     <div class="res" id="res"></div>
   </div>
   <div class="cols2" style="margin-top:18px">
-    <p class="note" style="margin:0"><b>Pensjonisten:</b> Kalkulatoren viser skatt, formuesskatt og strøm med samme pensjon i alle kolonner. Reguleringen av pensjonen kommer i tillegg: pensjonene hadde en realvekst på −2,5 % fra 2013 til 2021 og +2,2 % fra 2021 til 2026. For en pensjon på 325 000 kr tilsvarer det om lag −8 100 og +7 100 kr i året. Regnet med dette står pensjonisten omtrent på stedet hvil i Solberg-perioden (ca. −1 000 kr) og får om lag +16 000 kr i Støre-perioden. Kilde: Meld. St. 10 (2025–2026), tabell 3.1.[[meld10]]</p>
-    <p class="note" style="margin:0"><b>Uføre:</b> Uføretrygden ble lagt om i 2015 og skattes siden som lønn. Derfor er 2015-reglene utgangspunktet her, ikke 2013. Uføretrygden følger grunnbeløpet og har fulgt lønnsveksten under begge regjeringene, så forskjellene kommer fra skatt og strøm.[[uforetrygd]] Det behovsprøvde barnetillegget er ikke regnet med; endringene i det står under Sikkerhetsnettet.</p>
+    <p class="note" style="margin:0"><b>Pensjonisten:</b> Kalkulatoren viser skatt og formuesskatt med samme pensjon i alle kolonner. Reguleringen av pensjonen kommer i tillegg: pensjonene hadde en realvekst på −2,5 % fra 2013 til 2021 og +2,2 % fra 2021 til 2026. For en pensjon på 325 000 kr tilsvarer det om lag −8 100 og +7 100 kr i året. Regnet med dette står pensjonisten omtrent på stedet hvil i Solberg-perioden (ca. −1 000 kr) og får om lag +12 000 kr i Støre-perioden. Kilde: Meld. St. 10 (2025–2026), tabell 3.1.[[meld10]]</p>
+    <p class="note" style="margin:0"><b>Uføre:</b> Uføretrygden ble lagt om i 2015 og skattes siden som lønn. Derfor er 2015-reglene utgangspunktet her, ikke 2013. Uføretrygden følger grunnbeløpet og har fulgt lønnsveksten under begge regjeringene, så forskjellene kommer fra skatt.[[uforetrygd]] Det behovsprøvde barnetillegget er ikke regnet med; endringene i det står under Sikkerhetsnettet.</p>
   </div>
 </div></section>
 
@@ -404,13 +408,13 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
   <h3>Gruppe for gruppe</h3>
   <div class="cols2">
     <div>
-      <p><b>1. Barnefamilier</b> med barn i barnehage og SFO har fått klart mest under Støre: i eksempelet om lag 65 000–70 000 kr mer i året enn med prisjusterte 2021-regler, nesten bare fra lavere priser og høyere barnetrygd. Under Solberg var gevinsten mindre og avhengig av gjeld: lav skattesats hjalp, men lavere rentefradrag og dyrere barnehage trakk ned. Familier uten barn i barnehage eller SFO merker langt mindre forskjell.</p>
-      <p><b>2. Pensjonister</b> kommer i kalkulatoren om lag 7 000 kr bedre ut i året med Solberg-reglene enn med 2013-reglene, men nesten alt skyldes lavere formuesskatt på bolig og bankinnskudd. Støre-perioden gir om lag 8 800 kr, mest fra lavere skatt på pensjon og Norgespris. Tar man med reguleringen, snus bildet mer: pensjonene falt 2,5 % reelt under Solberg og økte 2,2 % under Støre.[[meld10]] Fallet skyldtes både reguleringsregelen fra pensjonsreformen i 2011, som Solberg beholdt til 2021, og svak lønnsvekst etter oljeprisfallet. Minstepensjonistene fikk om lag like stor realvekst under begge, og pensjonister med stor formue betaler mer under Støre.</p>
+      <p><b>1. Barnefamilier</b> med barn i barnehage og SFO har fått klart mest under Støre: i eksempelet om lag 64 000 kr mer i året enn med prisjusterte 2021-regler, nesten bare fra billigere barnehage og SFO og høyere barnetrygd. Med to barn over 10 år er gevinsten om lag 25 000 kr, mest fra barnetrygden. Under Solberg var gevinsten mindre og avhengig av gjeld: lav skattesats hjalp, men lavere rentefradrag og dyrere barnehage trakk ned. Familier uten barn i barnehage eller SFO merker derfor langt mindre forskjell, men kommer også best ut under Støre.</p>
+      <p><b>2. Pensjonister</b> kommer i kalkulatoren om lag 7 000 kr bedre ut i året med Solberg-reglene enn med 2013-reglene, men nesten alt skyldes lavere formuesskatt på bolig og bankinnskudd. Støre-perioden gir om lag 5 200 kr, mest fra lavere skatt på pensjon. Tar man med reguleringen, snus bildet mer: pensjonene falt 2,5 % reelt under Solberg og økte 2,2 % under Støre.[[meld10]] Fallet skyldtes både reguleringsregelen fra pensjonsreformen i 2011, som Solberg beholdt til 2021, og svak lønnsvekst etter oljeprisfallet. Minstepensjonistene fikk om lag like stor realvekst under begge, og pensjonister med stor formue betaler mer under Støre.</p>
       <p><b>3. Unge</b> har fått relativt lite fra begge. Solberg ga lavere inntektsskatt og bedre studiestøtte, men strammet inn boliglånene og AAP for unge. Støre har gitt litt lavere skatt, billigere tannlege og lavere egenkapitalkrav, men halvert BSU-fradraget. For unge boligkjøpere har renten og boligprisene betydd mer enn noen av regjeringenes vedtak.</p>
     </div>
     <div>
       <p><b>4. Næringsdrivende</b> må deles i to. Et enkeltpersonforetak med vanlig overskudd kommer best ut med 2026-regler fordi trygdeavgiften og skatten på lave inntekter er satt ned. En eier av et lønnsomt aksjeselskap med betydelig formue tjente mye på Solberg-årene, og har fått det meste av gevinsten tatt tilbake under Støre, gjennom høyere utbytte- og formuesskatt.</p>
-      <p><b>5. Uføre</b> har fått litt mer i lommeboka under begge: om lag 3 500 kr i året fra 2015 til 2021 og 7 200 kr fra 2021 til 2026 for en enslig med gjennomsnittlig uføretrygd, mest fra lavere skatt på lave og middels inntekter. Den store forskjellen ligger i regelverket. Solberg innførte et tak på uføretrygd og barnetillegg i 2016 og strammet inn AAP, som mange går på før de blir uføre. Støre har fjernet taket og karensåret, men vil nå legge om barnetillegget til et fast beløp. Andelen unge uføre nesten doblet seg fram til pandemien og har siden flatet ut.[[ungufore,ssbufore]]</p>
+      <p><b>5. Uføre</b> har fått litt mer i lommeboka under begge: om lag 3 500 kr i året fra 2015 til 2021 og 4 200 kr fra 2021 til 2026 for en enslig med gjennomsnittlig uføretrygd, mest fra lavere skatt på lave og middels inntekter. Den store forskjellen ligger i regelverket. Solberg innførte et tak på uføretrygd og barnetillegg i 2016 og strammet inn AAP, som mange går på før de blir uføre. Støre har fjernet taket og karensåret, men vil nå legge om barnetillegget til et fast beløp. Andelen unge uføre nesten doblet seg fram til pandemien og har siden flatet ut.[[ungufore,ssbufore]]</p>
     </div>
   </div>
   <h3>Velferd og samfunn</h3>
@@ -432,7 +436,7 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--sol);color:var(--bg);outl
       <p><b>Kontroll.</b> For en lønnstaker uten fradrag gir modellen 305 870 kr i skatt ved 1 mill. kr i lønn med 2026-regler, regnet direkte fra Finansdepartementets satser.[[sats26]] Statsbudsjettet for 2027 er til behandling i Stortinget og er ikke regnet inn.</p>
     </div>
     <div>
-      <p><b>Forenklinger.</b> Modellen regner trygdeavgift, trinnskatt eller toppskatt, skatt på alminnelig inntekt, minstefradrag, personfradrag, rentefradrag, foreldrefradrag, BSU, pensjonsfradraget og formuesskatt. Den tar ikke med skjermingsfradrag, eiendomsskatt, kostpenger, bostøtte, studielån eller avgifter på varer. Strømgevinsten bruker Norgespris (50 øre/kWh inkl. mva i 2026) mot den spotprisen du oppgir. SFO-prisen før gratisordningen er satt til om lag 22 000 kr i året, nær regjeringens snitt for en deltidsplass.[[sfo]] 2026-satsene for pensjonsfradraget er hentet fra Finansdepartementets tabell fra oktober 2026.[[sats26]] For uføre regnes uføretrygden som lønn med 2015-regler som utgangspunkt, det første året med ny uføretrygd. Barnetillegget for uføre er ikke regnet med. For 2013 er pensjonen beskattet med 4,7 % trygdeavgift, 26 % minstefradrag (maks 68 050 kr) og skattefradrag for pensjonsinntekt (maks 30 300 kr, trappet ned med 15,3 % og 6 %), slik reglene var før omleggingen i 2018.[[pens13]]</p>
+      <p><b>Forenklinger.</b> Modellen regner trygdeavgift, trinnskatt eller toppskatt, skatt på alminnelig inntekt, minstefradrag, personfradrag, rentefradrag, foreldrefradrag, BSU, pensjonsfradraget og formuesskatt. Den tar ikke med skjermingsfradrag, eiendomsskatt, kostpenger, bostøtte, studielån eller avgifter på varer. Strømmen vises for seg og er ikke med i summene. Den bruker Norgespris (50 øre/kWh inkl. mva i 2026) mot den spotprisen du oppgir, og gir tap når spotprisen er lavere enn det. Solberg-perioden er åtte år og Støre-perioden om lag fem; tallene er ikke delt på antall år. SFO-prisen før gratisordningen er satt til om lag 22 000 kr i året, nær regjeringens snitt for en deltidsplass.[[sfo]] 2026-satsene for pensjonsfradraget er hentet fra Finansdepartementets tabell fra oktober 2026.[[sats26]] For uføre regnes uføretrygden som lønn med 2015-regler som utgangspunkt, det første året med ny uføretrygd. Barnetillegget for uføre er ikke regnet med. For 2013 er pensjonen beskattet med 4,7 % trygdeavgift, 26 % minstefradrag (maks 68 050 kr) og skattefradrag for pensjonsinntekt (maks 30 300 kr, trappet ned med 15,3 % og 6 %), slik reglene var før omleggingen i 2018.[[pens13]]</p>
     </div>
   </div>
   <h3 id="kilder-h" style="margin-top:26px">Kilder</h3>
@@ -549,29 +553,30 @@ function pskatt(r,o){
  let bsu=0;if(o.bsu&&(!o.eier||r.bsuEier))bsu=r.bsuR*Math.min(o.bsu,r.bsuCap);bsu=Math.min(bsu,Math.max(0,alm+tr));
  return{skatt:alm+tr+ty-pfr-bsu,pfr,bsu,rv:almU-alm};
 }
-const strom=(r,i)=>r.np?Math.max(0,i.spot-50)/100*Math.min(i.kwh,60000):0;
+const strom=(r,i)=>r.np?(i.spot-50)/100*Math.min(i.kwh,60000):0;
+const sumR=rows=>rows.reduce((a,b)=>a+(b[2]?0:b[1]),0);
 
 const P={
  fam:{navn:'Barnefamilie',kort:'Par med to barn',sub:'2 × 750 000 kr, lån 4 mill.',
   def:{innA:750000,innB:750000,lan:4000000,rente:5,avdrag:120000,bhg:1,sfo:1,andre:0,kwh:16000,spot:80,faste:32000},
   felt:[['innA','Lønn person 1','kr'],['innB','Lønn person 2','kr'],['lan','Boliglån','kr'],['rente','Rente','%'],['bhg','Barn i barnehage','antall'],['sfo','Barn på 1.–3. trinn i SFO','antall'],['andre','Andre barn under 18','antall'],['avdrag','Avdrag per år','kr'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Andre faste utgifter per måned','kr']],
   calc(r,i){let bhg=0;for(let k=0;k<i.bhg;k++)bhg+=r.bhg*11*(k===0?1:k===1?.7:r.bhg3);const sfo=i.sfo*r.sfo;const bt=(i.bhg*r.bt[0]+(i.sfo+i.andre)*r.bt[1])*12;const np=i.bhg+i.sfo;const ff=np?Math.min(bhg+sfo,25000+15000*(np-1)):0;const ren=i.lan*i.rente/100;const a=pskatt(r,{inn:i.innA,renter:ren/2,fradrag:ff/2}),b=pskatt(r,{inn:i.innB,renter:ren/2,fradrag:ff/2});const st=strom(r,i);
-   return{rows:[['Bruttoinntekt',i.innA+i.innB],['Skatt (inkl. rente- og foreldrefradrag)',-(a.skatt+b.skatt)],['Barnetrygd',bt],['Barnehage (makspris, 11 mnd)',-bhg],['SFO (12 t i uka)',-sfo],['Strømstøtte / Norgespris',st]],memo:[['herav verdien av rentefradraget',a.rv+b.rv]],fast:[['Renter og avdrag',-(ren+i.avdrag)],['Andre faste utgifter',-i.faste*12]]}}},
+   return{rows:[['Bruttoinntekt',i.innA+i.innB],['Skatt (inkl. rente- og foreldrefradrag)',-(a.skatt+b.skatt)],['Barnetrygd',bt],['Barnehage (makspris, 11 mnd)',-bhg],['SFO (12 t i uka)',-sfo],['Strømstøtte / Norgespris',st,1]],memo:[['herav verdien av rentefradraget',a.rv+b.rv]],fast:[['Renter og avdrag',-(ren+i.avdrag)],['Andre faste utgifter',-i.faste*12]]}}},
  pen:{navn:'Pensjonist',kort:'Enslig pensjonist',sub:'Pensjon 325 000 kr',
   def:{pensjon:325000,bank:1000000,bolig:5000000,kwh:12000,spot:80,faste:16000},
   felt:[['pensjon','Samlet pensjon per år','kr'],['bank','Bankinnskudd','kr'],['bolig','Boligens markedsverdi','kr'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Faste utgifter per måned','kr']],
   calc(r,i){if(!r.pens)return null;const s=pskatt(r,{type:'pensjon',inn:i.pensjon});const fs=formuesskatt(r,i.bank+i.bolig*.25);const st=strom(r,i);
-   return{rows:[['Pensjon',i.pensjon],['Inntektsskatt (etter pensjonsfradrag)',-s.skatt],['Formuesskatt (bolig til 25 %)',-fs],['Strømstøtte / Norgespris',st]],memo:[['herav skattefradrag for pensjon',s.pfr]],fast:[['Faste utgifter',-i.faste*12]]}}},
+   return{rows:[['Pensjon',i.pensjon],['Inntektsskatt (etter pensjonsfradrag)',-s.skatt],['Formuesskatt (bolig til 25 %)',-fs],['Strømstøtte / Norgespris',st,1]],memo:[['herav skattefradrag for pensjon',s.pfr]],fast:[['Faste utgifter',-i.faste*12]]}}},
  ung:{navn:'Ung voksen',kort:'27 år, i jobb',sub:'Lønn 550 000 kr, BSU',
   def:{inn:550000,bsu:27500,eier:0,lan:3000000,rente:5,arb:0,kwh:8000,spot:80,faste:24000},
   felt:[['inn','Lønn per år','kr'],['bsu','Innskudd på BSU per år','kr'],['eier','Har kjøpt bolig','ja/nei'],['lan','Boliglån (hvis eier)','kr'],['rente','Rente','%'],['arb','Trukket ut i forsøk med arbeidsfradrag','ja/nei'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Husleie eller boutgifter og andre faste utgifter per måned','kr']],
   calc(r,i){const ren=i.eier?i.lan*i.rente/100:0;const s=pskatt(r,{inn:i.inn,renter:ren,bsu:i.bsu,eier:!!i.eier,arb:(i.arb&&r.id==='r26')?57000:0});const st=strom(r,i);
-   return{rows:[['Lønn',i.inn],['Skatt (inkl. BSU-fradrag)',-s.skatt],['Strømstøtte / Norgespris',st]],memo:[['herav BSU-fradrag',s.bsu],['herav verdien av rentefradraget',s.rv]],fast:[['Renter (hvis eier)',-ren],['Faste utgifter',-i.faste*12]]}}},
+   return{rows:[['Lønn',i.inn],['Skatt (inkl. BSU-fradrag)',-s.skatt],['Strømstøtte / Norgespris',st,1]],memo:[['herav BSU-fradrag',s.bsu],['herav verdien av rentefradraget',s.rv]],fast:[['Renter (hvis eier)',-ren],['Faste utgifter',-i.faste*12]]}}},
  enk:{navn:'Næringsdrivende (ENK)',kort:'Enkeltpersonforetak',sub:'Overskudd 650 000 kr',
   def:{overskudd:650000,lan:2500000,rente:5,kwh:16000,spot:80,faste:26000},
   felt:[['overskudd','Overskudd i foretaket','kr'],['lan','Boliglån','kr'],['rente','Rente','%'],['kwh','Strømforbruk hjemme per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Faste private utgifter per måned','kr']],
   calc(r,i){const ren=i.lan*i.rente/100;const s=pskatt(r,{type:'naering',inn:i.overskudd,renter:ren});const st=strom(r,i);
-   return{rows:[['Næringsinntekt',i.overskudd],['Skatt (trygdeavgift næring, trinnskatt m.m.)',-s.skatt],['Strømstøtte / Norgespris (hjemme)',st]],memo:[['herav verdien av rentefradraget',s.rv]],fast:[['Renter',-ren],['Faste private utgifter',-i.faste*12]]}}},
+   return{rows:[['Næringsinntekt',i.overskudd],['Skatt (trygdeavgift næring, trinnskatt m.m.)',-s.skatt],['Strømstøtte / Norgespris (hjemme)',st,1]],memo:[['herav verdien av rentefradraget',s.rv]],fast:[['Renter',-ren],['Faste private utgifter',-i.faste*12]]}}},
  as:{navn:'Eier av aksjeselskap',kort:'AS-eier',sub:'Lønn 650 000 + utbytte, aksjer 10 mill.',
   def:{lonn:650000,resultat:1500000,aksjer:10000000,annen:1500000,faste:35000},
   felt:[['lonn','Lønn fra eget selskap','kr'],['resultat','Selskapets overskudd før skatt (alt tas ut som utbytte)','kr'],['aksjer','Verdi av aksjene','kr'],['annen','Annen netto formue (formuesverdi)','kr'],['faste','Faste private utgifter per måned','kr']],
@@ -583,12 +588,12 @@ P.ufo={navn:'Uføretrygdet',kort:'Enslig, 100 % ufør',sub:'Uføretrygd 390 000 
   def:{ufo:390000,barn:0,bank:100000,kwh:10000,spot:80,faste:18000},
   felt:[['ufo','Uføretrygd per år','kr'],['barn','Barn over 6 år','antall'],['bank','Bankinnskudd','kr'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Faste utgifter per måned','kr']],
   calc(r0,i){const r=r0.id==='r13'?R15:r0;const s=pskatt(r,{inn:i.ufo});const fs=formuesskatt(r,i.bank);const st=strom(r,i);const bt=i.barn*r.bt[1]*12;
-   return{rows:[['Uføretrygd',i.ufo],['Skatt (som på lønn)',-s.skatt],['Barnetrygd',bt],['Formuesskatt',-fs],['Strømstøtte / Norgespris',st]],memo:[],fast:[['Faste utgifter',-i.faste*12]]}}};
+   return{rows:[['Uføretrygd',i.ufo],['Skatt (som på lønn)',-s.skatt],['Barnetrygd',bt],['Formuesskatt',-fs],['Strømstøtte / Norgespris',st,1]],memo:[],fast:[['Faste utgifter',-i.faste*12]]}}};
 const ORDER=['fam','pen','ung','enk','as','ufo'];
 const S={};for(const k of ORDER){S[k]={...P[k].def};try{const v=JSON.parse(localStorage.getItem('rg-'+k)||'null');if(v)Object.assign(S[k],v)}catch(e){}}
 let cur='fam';try{cur=localStorage.getItem('rg-tab')||'fam';if(!P[cur])cur='fam'}catch(e){}
 
-const disp=(k,rk)=>{const c=P[k].calc(R[rk],S[k]);return c?c.rows.reduce((a,b)=>a+b[1],0):null};
+const disp=(k,rk)=>{const c=P[k].calc(R[rk],S[k]);return c?sumR(c.rows):null};
 
 function drawPic(){
  const data=ORDER.map(k=>{const v=RK.map(rk=>disp(k,rk));const base=v[0]!==null?v[0]:v[1];return{k,v:v.map(x=>x===null?null:x-base),noBase:v[0]===null}});
@@ -613,14 +618,32 @@ function drawForm(){
  const f=p.felt.map(([id,l,u])=>u==='ja/nei'?`<label class="chk"><input type="checkbox" id="f-${id}" data-id="${id}" ${s[id]?'checked':''}>${l}</label>`:u==='antall'?`<label for="f-${id}">${l}<select id="f-${id}" data-id="${id}">${[0,1,2,3].map(n=>`<option ${s[id]==n?'selected':''}>${n}</option>`).join('')}</select></label>`:`<label for="f-${id}">${l} (${u})<input type="number" inputmode="decimal" id="f-${id}" data-id="${id}" value="${s[id]}" step="${u==='%'?0.25:u==='øre'?5:u==='kWh'?500:1000}" min="0"></label>`).join('');
  document.getElementById('form').innerHTML=`<h3 style="margin:0">${p.kort}</h3>${f}<button class="btn" id="reset" type="button">Tilbakestill til eksempel</button>`;
 }
+function forklar(p,C,ref){
+ const ch=(j,a,b)=>C[a]&&C[b]?C[b].rows[j][1]-C[a].rows[j][1]:null;
+ const sc=x=>x===null?'–':(Math.round(x)===0?'0':sk(x));
+ let t='';ref.rows.forEach((row,j)=>{if(j===0)return;const a=ch(j,0,1),b=ch(j,1,2);if(Math.round(a||0)===0&&Math.round(b||0)===0&&!row[2])return;
+  t+=`<tr${row[2]?' class="memo"':''}><td>${row[0]}${row[2]?' <i>(ikke i summen)</i>':''}</td><td class="n">${sc(a)}</td><td class="n">${sc(b)}</td></tr>`});
+ const D=C.map(c=>c?sumR(c.rows):null);
+ t+=`<tr class="sum"><td>Sum</td><td class="n">${D[0]===null?'–':sk(D[1]-D[0])}</td><td class="n">${sk(D[2]-D[1])}</td></tr>`;
+ let fam='';
+ if(cur==='fam'){
+  const V=[['1 i barnehage og 1 i SFO',{bhg:1,sfo:1,andre:0}],['2 i barnehage',{bhg:2,sfo:0,andre:0}],['1 i SFO og 1 over 10 år',{bhg:0,sfo:1,andre:1}],['2 barn over 10 år',{bhg:0,sfo:0,andre:2}]];
+  const rr=V.map(([n,v])=>{const i={...S.fam,...v};const d=RK.map(rk=>sumR(P.fam.calc(R[rk],i).rows));return`<tr><td>${n}</td><td class="n">${sk(d[1]-d[0])}</td><td class="n">${sk(d[2]-d[1])}</td></tr>`}).join('');
+  fam=`<p class="note" style="margin-top:12px"><b>Barnas alder betyr mye.</b> Billigere barnehage og gratis SFO gjelder bare familier med barn i de aldrene. Med samme inntekt og lån som over:</p><div class="scroll"><table class="why"><thead><tr><th>Barna</th><th class="n th-sol">Solberg-perioden</th><th class="n th-sto">Støre-perioden</th></tr></thead><tbody>${rr}</tbody></table></div>`}
+ return `<details class="why-box" open><summary>Hvorfor blir forskjellen slik?</summary>
+ <p class="note">Endring per år i 2026-kroner, post for post. Reglene fra 2013 og 2021 er regnet om til 2026-nivå: skattegrensene med lønnsveksten, og kronebeløp som barnetrygd, makspris og BSU med prisveksten. Inntekten er den samme i alle kolonner. Bare reelle endringer teller.</p>
+ <div class="scroll"><table class="why"><thead><tr><th>Post</th><th class="n th-sol">${p.solLabel?'Solberg (2015 → 2021)':'Solberg (2013 → 2021)'}</th><th class="n th-sto">Støre (2021 → 2026)</th></tr></thead><tbody>${t}</tbody></table></div>${fam}
+ <p class="note"><b>Strøm.</b> Strømkrisen kom høsten 2021, etter at Solberg gikk av. 2021-reglene hadde derfor ingen strømstøtte, men vi vet ikke hva en Solberg-regjering ville gjort ved dagens priser. Høyre stemte mot Norgespris og ville heller ha frivillige fastprisavtaler.[[sl-norgespris]] Derfor står strømmen utenfor summen. Norgespris koster 50 øre/kWh inkl. mva og binder i ett år, så den gir tap når spotprisen er lavere.</p>
+ <p class="note"><b>Ulik lengde.</b> Solberg-perioden er åtte år og Støre-perioden om lag fem. Tallene er ikke delt på antall år.</p></details>`}
 function drawRes(){
  const p=P[cur];const C=RK.map(rk=>p.calc(R[rk],S[cur]));
  const has=C.map(c=>!!c);const NV=rk=>(p.navnFor&&p.navnFor[rk])||R[rk].navn;const hd=RK.map((rk,i)=>`<th class="n ${i===1?'th-sol':i===2?'th-sto':''}">${NV(rk)}</th>`).join('');
  const ref=C.find(Boolean);
  const cell=(c,j,key)=>c?`<td class="n">${kn(c[key][j][1])}</td>`:`<td class="n">–</td>`;
- let h='';ref.rows.forEach((row,j)=>{h+=`<tr><td>${row[0]}</td>${C.map(c=>cell(c,j,'rows')).join('')}</tr>`});
- const D=C.map(c=>c?c.rows.reduce((a,b)=>a+b[1],0):null);
+ let h='';ref.rows.forEach((row,j)=>{if(!row[2])h+=`<tr><td>${row[0]}</td>${C.map(c=>cell(c,j,'rows')).join('')}</tr>`});
+ const D=C.map(c=>c?sumR(c.rows):null);
  h+=`<tr class="sum"><td>Disponibelt etter politikkavhengige poster</td>${D.map(x=>`<td class="n">${x===null?'–':kn(x)}</td>`).join('')}</tr>`;
+ ref.rows.forEach((row,j)=>{if(row[2])h+=`<tr class="memo"><td>${row[0]} <i>(ikke med i summen)</i></td>${C.map(c=>cell(c,j,'rows')).join('')}</tr>`});
  ref.memo.forEach((row,j)=>{h+=`<tr class="memo"><td>${row[0]}</td>${C.map(c=>c?`<td class="n">${kn(c.memo[j][1])}</td>`:'<td class="n">–</td>').join('')}</tr>`});
  ref.fast.forEach((row,j)=>{h+=`<tr><td>${row[0]}</td>${C.map(c=>cell(c,j,'fast')).join('')}</tr>`});
  const O=C.map((c,i)=>c?D[i]+c.fast.reduce((a,b)=>a+b[1],0):null);
@@ -632,7 +655,9 @@ function drawRes(){
  document.getElementById('res').innerHTML=`<div class="scroll"><table><thead><tr><th>Kroner per år (2026-nivå)</th>${hd}</tr></thead><tbody>${h}</tbody></table></div>
  <div class="delta"><div><span>${p.solLabel||'Solberg-perioden (2013 → 2021)'}</span><b style="color:var(--sol)">${d1===null?'ikke regnet':sk(d1)+' kr/år'}</b></div><div class="s"><span>Støre-perioden (2021 → 2026)</span><b style="color:var(--sto)">${sk(d2)} kr/år</b></div></div>
  <div class="bars" aria-label="Til overs per måned">${bars}</div>
- <p class="note">Renter, avdrag og andre faste utgifter er like i alle kolonner. Forskjellene skyldes bare politikk: skatt, ytelser, barnehage- og SFO-priser og strømstøtte.</p>`;
+ ${forklar(p,C,ref)}
+ <p class="note">Renter, avdrag og andre faste utgifter er like i alle kolonner, og alle tall er i 2026-kroner. Forskjellene skyldes bare politikk: skatt, ytelser og barnehage- og SFO-priser. Strømstøtten står for seg og er ikke med i summene, se forklaringen over.</p>`;
+ if(window.citeIn)citeIn(document.getElementById('res'));
 }
 function drawAll(){drawPic();drawRes()}
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('rg-tab',cur)}catch(x){}drawTabs();drawForm();drawRes()});
@@ -855,14 +880,16 @@ drawTabs();drawForm();drawAll();
  const ol=document.getElementById('kilder');const map={};
  for(const li of ol.children){map[li.id.slice(2)]=li;for(const a of li.querySelectorAll('a')){a.target='_blank';a.rel='noopener'}}
  const num={},order=[],re=/\[\[([\w,-]+)\]\]/g;
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('[[')&&!n.parentElement.closest('script,style')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ const citeIn=root=>{
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('[[')&&!n.parentElement.closest('script,style')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  for(const n of nodes){const t=n.nodeValue,f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;
   while((m=re.exec(t))){f.append(t.slice(last,m.index));const sup=document.createElement('sup');sup.className='fn';
    for(const k of m[1].split(',')){if(!map[k]){console.warn('Mangler kilde: '+k);continue}if(!num[k]){order.push(k);num[k]=order.length}
     if(sup.childNodes.length)sup.append(',');const a=document.createElement('a');a.href='#k-'+k;a.dataset.k=k;a.textContent=num[k];a.setAttribute('aria-label','Kilde '+num[k]);sup.append(a)}
    f.append(sup);last=m.index+m[0].length}
-  f.append(t.slice(last));n.replaceWith(f)}
+  f.append(t.slice(last));n.replaceWith(f)}};
+ citeIn(document.body);window.citeIn=citeIn;
  for(const k of order)ol.append(map[k]);
  for(const k in map)if(!num[k]){ol.append(map[k]);console.warn('Ubrukt kilde: '+k)}
  const pop=document.createElement('div');pop.id='fnpop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.append(pop);
