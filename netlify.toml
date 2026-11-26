@@ -1,0 +1,3 @@
+# Statisk side uten byggesteg: Netlify publiserer rotmappen som den er.
+[build]
+  publish = "."

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solberg mot Støre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: en avisanalyse med regnemaskin, nøktern og balansert
+   IDEA ukeavisens lederside: funn som tittel, tabeller med fine linjer, en kalkulator i margen
+   PICTURE «hvem tjente på hva»: én rad per persongruppe, 2013 → Solberg → Støre i kroner per år, oppdateres fra kalkulatoren
+   COLOUR hvit grunn, blekk #121212, Solberg skifer #2e6f8e, Støre rød #e3120b, paneler #e3ecf0
+   TYPE Source Serif 4 600 til titler + Inter
+   LAYOUT laptop: tittel over full bredde, nøkkeltall i rad, bilde under; telefon: tittel, bilde, tall */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4f5a61,#a9b6bd);--line:light-dark(#d5dde2,#2b3a42);--pan:light-dark(#e3ecf0,#17252c);--sol:light-dark(#2e6f8e,#6fb3d6);--sto:light-dark(#e3120b,#ff6a5c);--base:light-dark(#8a9399,#7d8a91);--pos:light-dark(#1f6b45,#6fd19c);--neg:light-dark(#a3241c,#ff8a7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:32ch}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--sol)}
+.tab{width:56px;height:10px;background:var(--sto);margin-bottom:18px}
+.lede{font-size:18px;color:var(--mut);margin-top:14px;max-width:68ch}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:26px}
+.keys div{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.keys b{display:block;font:600 clamp(24px,2.6vw,30px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.keys span{font-size:14px;color:var(--mut)}
+.k-sol b{color:var(--sol)}.k-sto b{color:var(--sto)}
+.pic{background:var(--pan);margin-top:26px;padding:22px clamp(14px,2.4vw,28px) 18px}
+.pic-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.db{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) minmax(9em,12em);gap:0 16px;align-items:center}
+.db .lab{font-weight:600;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.db .lab small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.db .trk{position:relative;height:56px;border-top:1px solid var(--line)}
+.db .val{font-size:14px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.db .val div{white-space:nowrap}
+.zero{position:absolute;top:6px;bottom:6px;width:1px;background:var(--ink);opacity:.5}
+.seg{position:absolute;top:27px;height:3px}
+.dot{position:absolute;top:21px;width:15px;height:15px;border-radius:50%;margin-left:-7.5px;border:2px solid var(--bg)}
+.axis{position:relative;height:22px;font-size:13px;color:var(--mut)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+nav.scroll{display:flex;gap:6px 22px;border-block:1px solid var(--line);padding:10px max(5vw,16px);background:var(--bg);white-space:nowrap;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;flex:none}
+nav a:hover{color:var(--sto)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th.n{white-space:normal}
+.th-sol{color:var(--sol)}.th-sto{color:var(--sto)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.gov{border-top:4px solid var(--sol);padding-top:12px}
+.gov.sto{border-color:var(--sto)}
+.gov h3{font-size:25px}
+.list{list-style:none;margin:8px 0 22px;padding:0;counter-reset:n}
+.list li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative;counter-increment:n}
+.list li::before{content:counter(n);position:absolute;left:0;top:11px;font:600 20px/1 "Source Serif 4",serif;color:var(--mut)}
+.list b{display:block;font-size:16px}
+.cost{font-size:14px;margin:4px 0}
+.cost em{font-style:normal;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
+.chip.p{color:var(--pos);border-color:currentColor}.chip.m{color:var(--neg);border-color:currentColor}
+.then{font-size:14px;color:var(--mut)}
+.sub{font-size:15px;font-weight:700;margin-top:6px}
+.sub.p{color:var(--pos)}.sub.m{color:var(--neg)}
+.also{font-size:14px;color:var(--mut)}
+.calc{display:grid;grid-template-columns:minmax(16em,22em) minmax(0,1fr);gap:28px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid var(--sto);outline-offset:2px}
+.form{background:var(--pan);padding:16px;display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form input,.form select{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form .chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.form .chk input{width:22px;min-height:22px;height:22px}
+.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.res .scroll{overflow-x:auto}
+.res table td:first-child{min-width:11em}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+tr.memo td{color:var(--mut);font-size:14px}
+.bars{margin-top:18px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.bar .b{height:22px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.delta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:16px}
+.delta div{border-top:3px solid var(--sol);padding-top:8px;font-size:14px}
+.delta div.s{border-color:var(--sto)}
+.delta b{display:block;font:600 24px/1.1 "Source Serif 4",serif;white-space:nowrap}
+.rf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--pan);padding:20px;margin:14px 0 26px}
+.rf input[type=range]{width:100%;accent-color:var(--sto);min-height:32px}
+.rf label{font-size:14px;font-weight:600;display:block;margin-top:8px}
+.rf .big{font:600 clamp(34px,5vw,52px)/1 "Source Serif 4",serif;color:var(--neg);white-space:nowrap}
+.prose h3{margin-top:22px}
+.kick{font:700 13px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sto);margin-bottom:10px}
+.cols3 .cb .v.hide{display:none}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:20px}
+.src{columns:2 22em;font-size:14px;padding-left:18px}
+.src li{break-inside:avoid;margin-bottom:6px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.mini{margin:0;background:var(--pan);padding:16px 16px 10px}
+.mini h3{font-size:19px}
+.cbars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;height:230px;align-items:end;margin-top:28px;border-bottom:1px solid var(--ink)}
+.cb{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.cb .c{width:100%;min-height:2px}
+.cb .v{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cyrs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+@media(max-width:600px){.cb .v.hide{display:none}.cyrs span:nth-child(even){visibility:hidden}}
+
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.res table td:first-child{min-width:7.5em}table{font-size:13px}th,td{padding:7px 6px 7px 0}.db{grid-template-columns:minmax(0,1fr)}.db .trk{border-top:0}.db .val{border-top:0;padding-top:0;display:flex;gap:14px;flex-wrap:wrap}.rf{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.5em minmax(0,1fr) 6.5em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){.dot,.seg{transition:left .45s ease,width .45s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="tab" aria-hidden="true"></div>
+  <h1>Solberg kuttet skatt på arbeid, formue og bedrifter. Støre har gjort hverdagen billigere for barnefamilier.</h1>
+  <p class="lede">En sammenligning av Høyre-ledede regjeringer 2013–2021 og Arbeiderparti-ledede regjeringer fra 2021 til i dag, målt på fem grupper: barnefamilier, pensjonister, unge, næringsdrivende og uføre. Alle kronebeløp er regnet om til 2026-nivå. Siden er delt i fire: et overblikk, hva politikken betyr for lommeboka, hva den betyr for velferd og samfunn, og en samlet vurdering.</p>
+  <div class="keys">
+    <div class="k-sol"><b>24,3 mrd</b><span>netto skatte- og avgiftslette under Solberg til og med 2018</span></div>
+    <div class="k-sol"><b>28 → 22 %</b><span>skatt på alminnelig inntekt og selskaper, og verdien av rentefradraget</span></div>
+    <div class="k-sto"><b>3 315 → 1 200 kr</b><span>makspris barnehage per måned, 2021 → 2026</span></div>
+    <div class="k-sto"><b>31,7 → 37,8 %</b><span>skatt på utbytte for personlige eiere, 2021 → 2026</span></div>
+  </div>
+
+  <figure class="pic" id="bilde" style="margin-inline:0">
+    <div class="pic-h">
+      <h3 style="margin:0">Hvem kommer best ut? Disponibel inntekt per år etter skatt, ytelser og priser vi har regnet på</h3>
+      <div class="legend"><span><i style="background:var(--base)"></i>2013-regler</span><span><i style="background:var(--sol)"></i>Solberg (2021-regler)</span><span><i style="background:var(--sto)"></i>Støre (2026-regler)</span></div>
+    </div>
+    <div class="db" id="db"></div>
+    <div class="db"><div></div><div class="axis" id="axis"></div><div></div></div>
+    <figcaption class="note">Endring i kroner per år sammenlignet med 2013-regler, for eksempelhusholdningene i kalkulatoren lenger ned. Endrer du tallene der, flytter punktene seg. For pensjonisten er 2013-reglene for skattefradrag, minstefradrag og trygdeavgift på pensjon tatt med. Reguleringen av selve pensjonen er ikke med; se notatet under kalkulatoren. For uføre er 2015 utgangspunktet fordi uføretrygden ble lagt om det året.</figcaption>
+  </figure>
+</div></header>
+
+<nav class="scroll" aria-label="Innhold">
+  <a href="#kort">Kort fortalt</a><a href="#fokus">Prioriteringer</a><a href="#topp5">Topp 5</a><a href="#budsjett">Kalkulator</a><a href="#da-og-na">Da og nå</a><a href="#velferd">Helse og tjenester</a><a href="#svakeste">Sikkerhetsnettet</a><a href="#innvandring">Innvandring</a><a href="#sloesing">Sløsing?</a><a href="#analyse">Analyse</a><a href="#metode">Metode</a>
+</nav>
+
+<section class="band" id="kort" style="background:var(--pan)"><div class="wrap">
+  <div class="kick">Del 1 · Overblikk</div>
+  <h2>Kort fortalt: hvem kom best ut, og hvorfor?</h2>
+  <p>Tallene er endringen i disponibel inntekt per år for eksempelhusholdningene i kalkulatoren, med standardverdiene. De viser bare det vi har kunnet regne på: skatt, ytelser, barnehage- og SFO-priser og strømstøtte. Resten av siden forklarer hva som ligger bak, og hva som ikke lar seg måle i kroner.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gruppe</th><th class="th-sol">Solberg 2013–2021</th><th class="th-sto">Støre 2021–2026</th><th>Det viktigste utenom lommeboka</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Barnefamilier</b></td><td>Om lag +6 000 kr. Lavere skatt, men svakere rentefradrag og dyrere barnehage.</td><td>Om lag +69 000 kr. Billigere barnehage og SFO og høyere barnetrygd.</td><td>Barnefattigdommen økte til 2020 og har falt noe siden. Flere voksne i skole og barnehage etter normene fra 2018.</td></tr>
+      <tr><td><b>2. Pensjonister</b></td><td>Om lag +7 000 kr, mest fra lavere formuesskatt. Med svak regulering av pensjonen omtrent uendret.</td><td>Om lag +9 000 kr, og rundt +16 000 kr med reguleringen. Formuende betaler mer.</td><td>Minstepensjonen fikk om lag lik realvekst under begge. Høyere grunnpensjon for gifte under Solberg.</td></tr>
+      <tr><td><b>3. Unge</b></td><td>Om lag +7 700 kr. Lavere skatt og større BSU, men strengere boliglån.</td><td>Om lag +4 800 kr. Lavere skatt, men halvert BSU-fradrag.</td><td>Renten og boligprisene har betydd mer enn vedtakene. Flere unge uføre fram til 2020.</td></tr>
+      <tr><td><b>4. Næringsdrivende</b></td><td>Enkeltpersonforetak om lag +8 100 kr. AS-eier med formue om lag +99 000 kr.</td><td>Enkeltpersonforetak om lag +19 100 kr. AS-eier om lag −99 000 kr.</td><td>Lavere selskapsskatt ligger fast. Høyere formues- og utbytteskatt under Støre.</td></tr>
+      <tr><td><b>5. Uføre</b></td><td>Om lag +3 500 kr (fra 2015). Tak på barnetillegget og karensår i AAP.</td><td>Om lag +7 200 kr. Taket og karensåret er fjernet.</td><td>Uføretrygden følger lønnsveksten under begge. Forskjellen ligger mest i regelverket.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="fokus"><div class="wrap">
+  <h2>Prioriteringer: Solberg satset på vekst og privat eierskap, Støre på omfordeling og levekostnader</h2>
+  <p>Begge regjeringene var avhengige av andre partier. Solberg styrte med Frp (til januar 2020), og senere Venstre og KrF. Støre styrte med Sp fram til januar 2025, deretter alene, med SV og etter valget i 2025 også Sp, Rødt og MDG som budsjettpartnere. Mange av tiltakene under er gjennomslag for disse partiene.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Område</th><th class="th-sol">Solberg 2013–2021</th><th class="th-sto">Støre 2021–2026</th></tr></thead>
+    <tbody>
+      <tr><td><b>Skatt på arbeid</b></td><td>Skattereform 2016–2018 (bredt forlik med blant andre Ap og Sp): alminnelig inntekt 28 → 22 %, toppskatt erstattet av trinnskatt.</td><td>Lettelser rettet mot inntekter under ca. 750 000 kr: personfradraget nær doblet, lavere trygdeavgift, høyere trinnskatt øverst.</td></tr>
+      <tr><td><b>Formue og arv</b></td><td>Arveavgiften fjernet (2014). Formuesskatt 1,1 → 0,85 %, bunnfradrag 870 000 → 1,5 mill., rabatt på aksjer og driftsmidler 0 → 45 %.</td><td>Formuesskatt 0,85 → 1,0 % (1,1 % over 21,5 mill.), aksjerabatten 45 → 20 %. Bunnfradrag 1,9 mill. i 2026.</td></tr>
+      <tr><td><b>Bedrifter og eiere</b></td><td>Selskapsskatt 28 → 22 %. Utbytteskatten oppjustert slik at samlet skatt på utbytte holdt seg om lag uendret.</td><td>Utbytteskatt 31,7 → 37,8 %. Ekstra arbeidsgiveravgift på høye lønninger 2023–2024, grunnrenteskatt på havbruk og vindkraft.</td></tr>
+      <tr><td><b>Barnefamilier</b></td><td>Barnetrygd 970 → 1 054 kr for alle barn (2019) og 1 654 kr for barn under 6 år (2021). Makspris i barnehage økte mer enn prisveksten.</td><td>Makspris barnehage 3 315 → 1 200 kr, 12 timer gratis SFO på 1.–3. trinn, barnetrygd 2 012 kr for alle barn.</td></tr>
+      <tr><td><b>Pensjonister</b></td><td>Grunnpensjon for gifte og samboende 85 → 90 % av G (2016), ny pensjonistbeskatning (2018). Underregulering med lønnsvekst minus 0,75 % videreført til 2020.</td><td>Regulering med gjennomsnittet av lønns- og prisvekst fra 2022, høyere minstepensjon, større minstefradrag i pensjon.</td></tr>
+      <tr><td><b>Uføre</b></td><td>Uførereformen (vedtatt 2011) innført i 2015: skatt som på lønn og høyere bruttoytelse. Tak på uføretrygd og barnetillegg fra 2016. Strammere AAP fra 2018.</td><td>Taket på barnetillegget fjernet (2022) og karensåret i AAP fjernet. Foreslår et fast barnetillegg fra 2027.</td></tr>
+      <tr><td><b>Unge og bolig</b></td><td>BSU utvidet (20 000 → 27 500 kr i året), 11 måneders studiestøtte. Boliglånsforskrift 2015, maks gjeld fem ganger inntekt fra 2017.</td><td>BSU-fradraget halvert (20 → 10 %). Egenkapitalkravet senket 15 → 10 % (2025), billigere tannhelse for unge, forsøk med arbeidsfradrag.</td></tr>
+      <tr><td><b>Energi og avgifter</b></td><td>Miljøavgifter opp 5,7 mrd til 2018. Opptrappingsplan for CO2-avgiften (2021).</td><td>Strømstøtte fra desember 2021 og Norgespris fra oktober 2025. Mva på elbil gradvis innført, CO2-avgiften trappes videre opp.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="topp5" style="background:var(--pan)"><div class="wrap">
+  <div class="kick">Del 2 · Lommeboka</div>
+  <h2>Topp 5 positive og negative tiltak, med kostnad og hvem det traff</h2>
+  <p>Utvalget er gjort ut fra hvor mye tiltakene betyr i kroner for de fem gruppene. «Kostnad» er provenytap eller bevilgning for staten slik departementet oppga det. Der vi selv har regnet, står det.</p>
+  <div class="cols2" id="t5"></div>
+</div></section>
+
+<section class="band" id="budsjett"><div class="wrap">
+  <h2>Budsjettkalkulator: samme husholdning, tre regelverk</h2>
+  <p>Velg gruppe og endre tallene. Eksemplene tar utgangspunkt i gjennomsnittlig lønn (SSB: 62&nbsp;070 kr i måneden i 2025) gjennomsnittlig alderspensjon (Nav: 310&nbsp;700 kr i 2025, oppjustert til 2026) og gjennomsnittlig uføretrygd (Nav: 391&nbsp;082 kr i 2026). Faste utgifter er eksempeltall du kan bytte ut.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="calc">
+    <div class="form" id="form"></div>
+    <div class="res" id="res"></div>
+  </div>
+  <div class="cols2" style="margin-top:18px">
+    <p class="note" style="margin:0"><b>Pensjonisten:</b> Kalkulatoren viser skatt, formuesskatt og strøm med samme pensjon i alle kolonner. Reguleringen av pensjonen kommer i tillegg: pensjonene hadde en realvekst på −2,5 % fra 2013 til 2021 og +2,2 % fra 2021 til 2026. For en pensjon på 325 000 kr tilsvarer det om lag −8 100 og +7 100 kr i året. Regnet med dette står pensjonisten omtrent på stedet hvil i Solberg-perioden (ca. −1 000 kr) og får om lag +16 000 kr i Støre-perioden. Kilde: Meld. St. 10 (2025–2026), tabell 3.1.</p>
+    <p class="note" style="margin:0"><b>Uføre:</b> Uføretrygden ble lagt om i 2015 og skattes siden som lønn. Derfor er 2015-reglene utgangspunktet her, ikke 2013. Uføretrygden følger grunnbeløpet og har fulgt lønnsveksten under begge regjeringene, så forskjellene kommer fra skatt og strøm. Det behovsprøvde barnetillegget er ikke regnet med; endringene i det står under Sikkerhetsnettet.</p>
+  </div>
+</div></section>
+
+<section class="band" id="da-og-na" style="background:var(--pan)"><div class="wrap">
+  <h2>Noen vedtak slår hardere i dag enn da de ble gjort</h2>
+  <p>Rentefradraget ble svekket fra 28 til 22 % mens boliglånsrenten lå rundt 2–3 %. Med renter rundt 5 % blir tapet mer enn dobbelt så stort. Prøv selv:</p>
+  <div class="rf">
+    <div>
+      <label for="rfLan">Boliglån: <span id="rfLanV"></span></label>
+      <input type="range" id="rfLan" min="500000" max="8000000" step="100000" value="4000000">
+      <label for="rfRente">Rente: <span id="rfRenteV"></span></label>
+      <input type="range" id="rfRente" min="1" max="8" step="0.25" value="5">
+    </div>
+    <div>
+      <div class="big" id="rfOut"></div>
+      <p id="rfTxt" style="margin-top:8px"></p>
+    </div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Vedtak</th><th>Gruppe</th><th>Da det ble vedtatt</th><th>I dag (2026)</th></tr></thead>
+    <tbody id="dana"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="velferd"><div class="wrap">
+  <div class="kick">Del 3 · Velferd og samfunn</div>
+  <h2>Helse, skole og tjenester: Solberg slapp til flere private, Støre har styrket det offentlige</h2>
+  <p>Her ser vi på tjenestene alle bruker: sykehus, fastlege, psykisk helsevern, eldreomsorg, skole, barnehage og barnevern. Skillet mellom regjeringene går mindre på hvor mye penger som brukes, og mer på hvem som skal levere tjenestene. Begge har økt oljepengebruken kraftig: mest i pandemiårene under Solberg og videre til rekordnivå under Støre. Trygder og ytelser til dem som står utenfor arbeidslivet kommer i neste del.</p>
+  <div class="keys">
+    <div class="k-sol"><b>74 → 60 dager</b><span>gjennomsnittlig ventetid på sykehus, 2013 → 2016</span></div>
+    <div class="k-sto"><b>74 → 66 dager</b><span>ventetid etter toppen i 2024, til 2025</span></div>
+    <div><b>217 000 → 92 800</b><span>innbyggere uten fastlege, mars 2023 → september 2026</span></div>
+    <div><b>579 mrd kr</b><span>oljepengebruk i 2026, mot 236 mrd kr i 2019</span></div>
+  </div>
+  <div class="cols2" style="margin-top:22px">
+    <figure class="mini">
+      <h3>Gjennomsnittlig ventetid i spesialisthelsetjenesten, dager</h3>
+      <div class="cbars" id="ch-vent" role="img" aria-label="Ventetid 2013–2025"></div>
+      <figcaption class="note">Alle tjenesteområder. * 2017 og 2018 er anslag ut fra tertialtall. Endringer i ventelistestatistikken rundt 2016 gjør tallene før og etter ikke helt sammenlignbare. Kilder: Helsedirektoratet, FHI, regjeringen.</figcaption>
+    </figure>
+    <div>
+      <h3>Hva som skiller</h3>
+      <p><b>Private i velferden.</b> Solberg innførte fritt behandlingsvalg i 2015, slik at godkjente private kunne behandle pasienter på statens regning, og satte ned et utvalg om private aktører. Støre avviklet ordningen fra 2023 og har villet fase ut kommersielle aktører i barnevernet. Evalueringen fant at fritt behandlingsvalg i liten grad kortet ned ventetidene; Høyre peker på at over 40 000 pasienter brukte den og at rusbehandlingen fikk flere plasser.</p>
+      <p><b>Psykisk helse og eldre.</b> Begge har laget planer: Solberg for rus og barn og unges psykiske helse og eldrereformen Leve hele livet, Støre en tiårig opptrappingsplan for psykisk helse og Bo trygt hjemme. Forskjellene i ressursbruk er mindre enn retorikken tilsier, og flere tiltak er videreført.</p>
+      <p><b>Egenandeler.</b> Solberg slo sammen de to egenandelstakene i 2021, slik at de med høyest utgifter sparte rundt 1 450 kr. Støre har økt taket fra 2 460 til 3 278 kr (2026), om lag 9 % mer enn prisveksten, men fjernet egenandeler for barn under 18 år fra august 2026.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px">Side om side</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Område</th><th class="th-sol">Solberg 2013–2021</th><th class="th-sto">Støre 2021–2026</th><th>Utvikling</th></tr></thead>
+    <tbody id="veltab"></tbody>
+  </table></div>
+
+  <h3 style="margin-top:30px">Hva tilhengere og kritikere trekker fram</h3>
+  <div class="cols2" id="vel5"></div>
+
+  <h3 style="margin-top:22px">Hva det betyr for de fem gruppene</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gruppe</th><th>Under Solberg</th><th>Under Støre</th></tr></thead>
+    <tbody id="velgrp"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="svakeste" style="background:var(--pan)"><div class="wrap">
+  <h2>Sikkerhetsnettet: Solberg strammet inn for å få flere i arbeid, Støre har myket opp og løftet minsteytelsene</h2>
+  <p>Her ser vi på de svakeste: dem som står utenfor arbeidslivet eller har minst å rutte med. Det gjelder uføre og mottakere av arbeidsavklaringspenger (AAP), arbeidsledige, minstepensjonister, familier på sosialhjelp, bostedsløse og personer med rusproblemer. Solberg-regjeringen begrunnet innstrammingene med at trygd ikke skulle bli en felle, og at flere skulle komme i jobb. Støre-regjeringen har reversert flere av dem med begrunnelsen at syke og ledige trenger trygghet. Mye av utviklingen styres likevel av konjunkturer, pandemien og antallet flyktninger, ikke bare av politikken.</p>
+  <div class="keys">
+    <div><b>2,6 → 2,1 %</b><span>registrerte helt ledige, 2013 → 2025 (3,2 % i 2021, topp 5,0 % i 2020)</span></div>
+    <div><b>3 325 → 4 197</b><span>bostedsløse, 2020 → 2025 (6 259 i 2012)</span></div>
+    <div class="k-sol"><b>+10,8 %</b><span>realvekst i minstepensjonen for enslige, 2013 → 2021</span></div>
+    <div class="k-sto"><b>+9,0 %</b><span>realvekst i minstepensjonen for enslige, 2021 → 2026</span></div>
+  </div>
+  <div class="cols3" style="margin-top:22px">
+    <figure class="mini" style="background:var(--bg)">
+      <h3>Registrerte helt ledige, prosent av arbeidsstyrken</h3>
+      <div class="cbars" id="ch-led" role="img" aria-label="Helt ledige 2013–2025"></div>
+      <figcaption class="note">Årsgjennomsnitt beregnet fra Navs månedstall. Brudd i statistikken våren 2025. Kilder: Nav, NOU 2026: 5.</figcaption>
+    </figure>
+    <figure class="mini" style="background:var(--bg)">
+      <h3>Minstepensjon for enslige, tusen 2026-kroner</h3>
+      <div class="cbars" id="ch-minp" role="img" aria-label="Minste pensjonsnivå for enslige 2013–2026 i faste kroner"></div>
+      <figcaption class="note">Satsen ved årets slutt, omregnet med KPI (* 2026 er anslag og inkluderer +8 000 kr fra 1. mai). Kilde: Meld. St. 10 (2025–2026).</figcaption>
+    </figure>
+    <figure class="mini" style="background:var(--bg)">
+      <h3>Barn i vedvarende lavinntekt, prosent</h3>
+      <div class="cbars" id="ch-fatt" role="img" aria-label="Andel barn i vedvarende lavinntekt 2013–2024"></div>
+      <figcaption class="note">Treårsperioder som slutter det året som vises. Seks av ti av barna har innvandrerbakgrunn. Kilder: SSB, Finansdepartementet.</figcaption>
+    </figure>
+  </div>
+  <div class="legend" style="margin:10px 0 0"><span><i style="background:var(--sol)"></i>Solberg-år</span><span><i style="background:var(--sto)"></i>Støre-år</span></div>
+
+  <h3 style="margin-top:26px">Side om side</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gruppe</th><th class="th-sol">Solberg 2013–2021</th><th class="th-sto">Støre 2021–2026</th><th>Utvikling</th></tr></thead>
+    <tbody id="svatab"></tbody>
+  </table></div>
+
+  <h3 style="margin-top:30px">Hva tilhengere og kritikere trekker fram</h3>
+  <div class="cols2" id="sva5"></div>
+
+  <h3 style="margin-top:22px">Hva det betyr for de fem gruppene</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gruppe</th><th>Under Solberg</th><th>Under Støre</th></tr></thead>
+    <tbody id="svagrp"></tbody>
+  </table></div>
+  <p class="note">Tallene for minstepensjonen gjelder enslige med full trygdetid. Ytelser som følger grunnbeløpet (uføretrygd, AAP, dagpenger) har i begge perioder fulgt lønnsveksten, så forskjellene for disse gruppene ligger mest i regelverket, ikke i satsene.</p>
+</div></section>
+
+<section class="band" id="innvandring"><div class="wrap">
+  <h2>Innvandring, integrering og trygghet: like mål, ulike kriser</h2>
+  <p>Begge regjeringene møtte store, uventede ankomster: asylkrisen i 2015 under Solberg og flyktningene fra Ukraina etter 2022 under Støre. Begge svarte med innstramminger og satsing på integrering. Utviklingen påvirkes av mye mer enn regjeringens politikk, blant annet krig, pandemi og arbeidsmarkedet. Tallene viser utviklingen, ikke hvem som har skylda.</p>
+  <div class="cols2">
+    <figure class="mini">
+      <h3>Søknader om beskyttelse per år</h3>
+      <div class="cbars" id="ch-asyl" role="img" aria-label="Søknader om beskyttelse 2013–2025"></div>
+      <figcaption class="note">Fra 2022 er søknader om kollektiv beskyttelse fra Ukraina tatt med. * 2022 er et anslag (ca. 33 500 ukrainere og ca. 4 600 andre). Kilde: UDI.</figcaption>
+    </figure>
+    <div>
+      <h3>Hva som skiller</h3>
+      <p><b>Krisene.</b> Solberg fikk 31 145 asylsøkere i 2015 og strammet kraftig inn; året etter var tallet det laveste siden 1997. Under Støre har Norge tatt imot rundt 100 000 fordrevne fra Ukraina, og innstrammingene kom fra 2024.</p>
+      <p><b>Integreringen.</b> Solberg la vekt på kompetanse og formell utdanning gjennom integreringsløftet og ny integreringslov. Støre har gjort introduksjonsprogrammet kortere og mer arbeidsrettet for ukrainere, som har kommet raskere i jobb enn tidligere flyktninggrupper.</p>
+      <p><b>Trygghet.</b> Nærpolitireformen (2015) ga færre og større politienheter og ble kritisert for sentralisering. Støre har lagt mer vekt på lokalt politi og på kriminalitet blant barn og unge, som har økt siden 2015.</p>
+    </div>
+  </div>
+  <div class="legend" style="margin:10px 0 22px"><span><i style="background:var(--sol)"></i>Solberg-år</span><span><i style="background:var(--sto)"></i>Støre-år</span></div>
+
+  <h3>Side om side</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Område</th><th class="th-sol">Solberg 2013–2021</th><th class="th-sto">Støre 2021–2026</th><th>Utvikling</th></tr></thead>
+    <tbody id="psytab"></tbody>
+  </table></div>
+
+  <h3 style="margin-top:30px">Hva tilhengere og kritikere trekker fram</h3>
+  <p>Folk vurderer for eksempel asylinnstramminger svært ulikt. Listene viser derfor det som trekkes fram som styrker og som svakheter, ikke en fasit.</p>
+  <div class="cols2" id="psy5"></div>
+
+  <h3 style="margin-top:30px">Hva innvandringen betyr for økonomien og samfunnet</h3>
+  <div class="cols2">
+    <div>
+      <p><b>Offentlige finanser.</b> SSB har beregnet at innvandrere fra Asia og Afrika i større grad enn andre grupper forsørges av det offentlige, og at god integrering i arbeidslivet kan utsette, men i liten grad endre, eldrebølgens belastning på offentlige finanser. Arbeidsinnvandrere er en annen gruppe enn flyktninger og jobber i større grad. Brochmann II-utvalget (NOU 2017: 2) mente høy flyktninginnvandring er en tilleggsutfordring for velferdsstaten, og at flyktninger må bli en større del av arbeidslivet.</p>
+      <p><b>Statsbudsjettet.</b> I 2023 regnet regjeringen med om lag 43 mrd kr i Ukraina-relaterte utgifter. Av dette gikk om lag 27 mrd kr til mottak og integrering av flyktninger, resten blant annet til bistand og militær støtte.</p>
+      <p><b>Arbeidsmarkedet.</b> Ukrainske flyktninger har kommet raskere i jobb enn tidligere flyktninggrupper: 45 % var i arbeid i 2024, mot 24 % for syrerne fra 2015-kullet etter like lang botid. Nesten 60 % var i jobb etter endt introduksjonsprogram, flest i små kommuner og i salgs- og serviceyrker.</p>
+    </div>
+    <div>
+      <p><b>Kommunene.</b> Kommunene har bosatt nærmere 100 000 ukrainere siden 2022, i 2023 alene over 33 000 flyktninger. Det har gitt press på boliger, skole, helsetjenester og fastleger. Likevel har antall innbyggere uten fastlege falt i samme periode.</p>
+      <p><b>Barnefattigdom.</b> Seks av ti barn i familier med vedvarende lavinntekt har innvandrerbakgrunn. SSB peker på at innvandring har bidratt til økningen i barnefattigdom fra 2013 til 2020, og at inntekten vanligvis øker med botiden.</p>
+      <p><b>Samhold og tillit.</b> Brochmann-utvalget advarte om at mislykket integrering kan gi økende ulikhet som sammen med kulturelle forskjeller svekker tilliten i samfunnet. Det er hovedargumentet for streng og kontrollert innvandring. Andre peker på arbeidskraftbehovet, humanitære forpliktelser og at sysselsettingen øker med botid og bedre kvalifisering.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">Hva det betyr for de fem gruppene</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Gruppe</th><th>Hva innvandring og integrering betyr</th></tr></thead>
+    <tbody id="psygrp"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="sloesing" style="background:var(--pan)"><div class="wrap">
+  <div class="kick">Del 4 · Vurdering</div>
+  <h2>Sløsing? Ti ting opposisjonen har kritisert hver regjering for</h2>
+  <p>Her er pengebruk som opposisjonen, og i noen tilfeller Riksrevisjonen, har kalt sløsing, dyrt eller lite treffsikkert. Utvalget bygger på debatter i Stortinget, Riksrevisjonens rapporter og nyhetsdekning. Kritikken er ikke en dom: under hvert punkt står regjeringens eller tilhengernes svar. Noen saker strekker seg over begge perioder, og flere ble vedtatt med støtte fra partier på begge sider.</p>
+  <div class="cols2" id="slos"></div>
+  <p class="note">«Kostnad» er beløp oppgitt av departementer, Riksrevisjonen eller den som kritiserte. Partienes egne anslag er merket med partiets navn. Tallene gjelder ulike år og er ikke direkte sammenlignbare.</p>
+</div></section>
+
+<section class="band prose" id="analyse"><div class="wrap">
+  <h2>Helhetlig analyse: to ulike svar på hva staten skal gjøre med pengene</h2>
+  <div class="cols2">
+    <div>
+      <h3>Solberg: lavere skatt for å styrke vekst og eierskap</h3>
+      <p>Solberg-regjeringens største grep var på inntektssiden. Skattereformen fulgte Scheel-utvalget og et bredt skatteforlik i Stortinget, med lavere skatt på overskudd for både personer og selskaper. I tillegg kom regjeringens egne prioriteringer: lavere formuesskatt, særlig på aksjer og driftsmidler, og fjerning av arveavgiften. Begrunnelsen var at norsk privat eierskap og investeringer skulle styrkes, og at bedriftene skulle møte lavere skatter i nabolandene.</p>
+      <p>Prisen var at verdien av fradrag falt med skattesatsen. Det rammet særlig boligeiere med stor gjeld. SSB fant at skatteendringene 2013–2019 gjorde skattesystemet noe mindre omfordelende. Perioden ble også preget av oljeprisfallet i 2014 og pandemien i 2020–2021, med store krisepakker til næringsliv og arbeidstakere.</p>
+      <p>På utgiftssiden kom de tydeligste løftene gjennom støttepartiene: barnetrygd for de minste (KrF), 11 måneders studiestøtte (Venstre) og bedre grunnpensjon for gifte pensjonister (Frp).</p>
+    </div>
+    <div>
+      <h3>Støre: omfordeling og lavere levekostnader</h3>
+      <p>Støre-regjeringen har hentet mer fra formue, utbytte og grunnrente, og gitt lettelser til lave og middels inntekter. SSB konkluderer med at endringene 2021–2025 gjorde skattesystemet mer omfordelende enn det ville vært med 2021-reglene. De største pengene på utgiftssiden er brukt på å gjøre tjenester billigere: barnehage, SFO, barnetrygd og strøm. Mange av disse grepene kom inn gjennom budsjettforhandlinger med SV, og etter 2025 også Rødt og MDG.</p>
+      <p>Konteksten var energikrisen og høy prisvekst i 2022–2023 og et kraftig rentehopp fra Norges Bank. Kritikerne, blant dem Høyre og næringslivsorganisasjoner, peker på at skatteøkningene for eiere kom brått, at flere formuende flyttet ut, og at pengebruken over statsbudsjettet har økt mye. Regjeringen har senere avviklet den ekstra arbeidsgiveravgiften, lovet at det samlede skattenivået ikke skal øke, og varslet en helhetlig skattereform etter Skattekommisjonen (NOU 2026: 9).</p>
+    </div>
+  </div>
+  <h3>Gruppe for gruppe</h3>
+  <div class="cols2">
+    <div>
+      <p><b>1. Barnefamilier</b> med barn i barnehage og SFO har fått klart mest under Støre: i eksempelet om lag 65 000–70 000 kr mer i året enn med prisjusterte 2021-regler, nesten bare fra lavere priser og høyere barnetrygd. Under Solberg var gevinsten mindre og avhengig av gjeld: lav skattesats hjalp, men lavere rentefradrag og dyrere barnehage trakk ned. Familier uten barn i barnehage eller SFO merker langt mindre forskjell.</p>
+      <p><b>2. Pensjonister</b> kommer i kalkulatoren om lag 7 000 kr bedre ut i året med Solberg-reglene enn med 2013-reglene, men nesten alt skyldes lavere formuesskatt på bolig og bankinnskudd. Støre-perioden gir om lag 8 800 kr, mest fra lavere skatt på pensjon og Norgespris. Tar man med reguleringen, snus bildet mer: pensjonene falt 2,5 % reelt under Solberg og økte 2,2 % under Støre. Fallet skyldtes både reguleringsregelen fra pensjonsreformen i 2011, som Solberg beholdt til 2021, og svak lønnsvekst etter oljeprisfallet. Minstepensjonistene fikk om lag like stor realvekst under begge, og pensjonister med stor formue betaler mer under Støre.</p>
+      <p><b>3. Unge</b> har fått relativt lite fra begge. Solberg ga lavere inntektsskatt og bedre studiestøtte, men strammet inn boliglånene og AAP for unge. Støre har gitt litt lavere skatt, billigere tannlege og lavere egenkapitalkrav, men halvert BSU-fradraget. For unge boligkjøpere har renten og boligprisene betydd mer enn noen av regjeringenes vedtak.</p>
+    </div>
+    <div>
+      <p><b>4. Næringsdrivende</b> må deles i to. Et enkeltpersonforetak med vanlig overskudd kommer best ut med 2026-regler fordi trygdeavgiften og skatten på lave inntekter er satt ned. En eier av et lønnsomt aksjeselskap med betydelig formue tjente mye på Solberg-årene, og har fått det meste av gevinsten tatt tilbake under Støre, gjennom høyere utbytte- og formuesskatt.</p>
+      <p><b>5. Uføre</b> har fått litt mer i lommeboka under begge: om lag 3 500 kr i året fra 2015 til 2021 og 7 200 kr fra 2021 til 2026 for en enslig med gjennomsnittlig uføretrygd, mest fra lavere skatt på lave og middels inntekter. Den store forskjellen ligger i regelverket. Solberg innførte et tak på uføretrygd og barnetillegg i 2016 og strammet inn AAP, som mange går på før de blir uføre. Støre har fjernet taket og karensåret, men vil nå legge om barnetillegget til et fast beløp. Andelen unge uføre nesten doblet seg fram til pandemien og har siden flatet ut.</p>
+    </div>
+  </div>
+  <h3>Velferd og samfunn</h3>
+  <p><b>Helse og tjenester.</b> Skillet går mellom valgfrihet og private leverandører på den ene siden og offentlig drift og styring på den andre. Solberg åpnet for flere private gjennom fritt behandlingsvalg, innførte normer for lærere og barnehageansatte og la planer for rus og unges psykiske helse. Ventetidene gikk ned i første del av perioden, mens fastlegekrisen vokste. Støre har avviklet fritt behandlingsvalg, styrket fastlegeordningen og lagt en tiårig plan for psykisk helse, men opplevde rekordlange ventetider i 2023–2024 og en krise i institusjonsbarnevernet.</p>
+  <p><b>Sikkerhetsnettet.</b> For dem som står utenfor arbeidslivet, er forskjellen tydeligere i regelverket enn i pengene. Solberg strammet inn AAP, dagpenger og uføres barnetillegg for å gjøre det mer lønnsomt å jobbe, og samtidig falt antallet bostedsløse og minstepensjonen økte. Barnefattigdommen og antallet unge uføre økte likevel. Støre har reversert flere av innstrammingene, holdt barnetrygden utenfor sosialhjelpen og økt minstepensjonen, men har beholdt makstiden og den lave satsen for unge i AAP. I Støre-perioden har ledigheten vært lav, mens bostedsløsheten og antallet på sosialhjelp har økt, i stor grad på grunn av mange nye flyktninger. Om en strengere eller mildere linje gir flest i arbeid på sikt, er omstridt i forskningen.</p>
+  <p><b>Innvandring.</b> Begge møtte store, uventede ankomster og svarte med innstramminger: Solberg etter asylkrisen i 2015, Støre etter at Norge tok imot flest ukrainere i Norden. Solberg-perioden er preget av at barnefattigdommen økte, i stor grad blant barn med innvandrerbakgrunn. I Støre-perioden falt den fram til 2023 og økte litt igjen i 2024. Hvor mye som skyldes politikk og hvor mye som skyldes sammensetningen av befolkningen, er omstridt.</p>
+  <h3>Kritikken for sløsing</h3>
+  <p>Mønsteret i kritikken speiler skillelinjene ellers. Solberg-regjeringen ble mest kritisert for reformer og store IT- og byggeprosjekter som ble dyrere enn planlagt, og for skattekutt til dem med mest. Støre-regjeringen kritiseres mest for brede overføringer som Norgespris og billigere barnehage til alle, for oljepengebruken og for å reversere Solbergs reformer. Flere av de dyreste sakene, som Helseplattformen og nytt regjeringskvartal, går på tvers av regjeringene. Begge regjeringene har dessuten lovet færre politikere og konsulenter og ikke klart å holde det.</p>
+  <h3>Felles trekk</h3>
+  <p>Begge regjeringer har beholdt 22 % skatt på alminnelig inntekt, økt barnetrygden og fulgt samme plan for økte CO2-avgifter. Boliglånsforskriften har blitt videreført med små endringer av begge. Det største skillet går på hvem som bærer skatten: Solberg lettet mest for dem med formue og høy inntekt, Støre har lagt mer av byrden på de samme og brukt pengene på brede velferdsordninger for familier.</p>
+  <p class="note">Denne analysen tar ikke stilling til hvilken politikk som er best. Hva som veier tyngst, avhenger av om man legger mest vekt på vekst og eierskap eller på fordeling og levekostnader.</p>
+</div></section>
+
+<section class="band" id="metode" style="background:var(--pan)"><div class="wrap">
+  <h2>Metode, forbehold og kilder</h2>
+  <div class="cols2">
+    <div>
+      <p><b>Fremførte regler.</b> 2013- og 2021-reglene er regnet om til 2026-nivå slik Finansdepartementet gjør det: beløpsgrenser i skatten er justert med lønnsveksten (anslått faktor 1,575 fra 2013 og 1,258 fra 2021), mens kronebeløp som barnetrygd, makspris og BSU-grenser er justert med prisveksten (1,474 og 1,219). Da sammenligner vi politikk, ikke inflasjon.</p>
+      <p><b>Forenklinger.</b> Modellen regner trygdeavgift, trinnskatt eller toppskatt, skatt på alminnelig inntekt, minstefradrag, personfradrag, rentefradrag, foreldrefradrag, BSU, pensjonsfradraget og formuesskatt. Den tar ikke med skjermingsfradrag, eiendomsskatt, kostpenger, bostøtte, studielån eller avgifter på varer. Strømgevinsten bruker Norgespris (50 øre/kWh inkl. mva i 2026) mot den spotprisen du oppgir. SFO-prisen før gratisordningen er satt til om lag 22 000 kr i året, nær regjeringens snitt for en deltidsplass. 2026-satsene for pensjonsfradraget er hentet fra Finansdepartementets tabell fra oktober 2026. For uføre regnes uføretrygden som lønn med 2015-regler som utgangspunkt, det første året med ny uføretrygd. Barnetillegget for uføre er ikke regnet med. For 2013 er pensjonen beskattet med 4,7 % trygdeavgift, 26 % minstefradrag (maks 68 050 kr) og skattefradrag for pensjonsinntekt (maks 30 300 kr, trappet ned med 15,3 % og 6 %), slik reglene var før omleggingen i 2018.</p>
+      <p><b>Kontroll.</b> For en lønnstaker uten fradrag gir modellen samme skatt med 2026-regler som Smartepengers kalkulator (305 870 kr ved 1 mill. kr i lønn). Statsbudsjettet for 2027 er til behandling i Stortinget og er ikke regnet inn.</p>
+    </div>
+    <div>
+      <ul class="src">
+        <li><a href="https://www.regjeringen.no/no/aktuelt/svar-pa-spm.-857-fra-sigbjorn-gjelsvik/id2589446/">Finansdepartementet: skatteendringer under Solberg til 2018</a></li>
+        <li><a href="https://www.ssb.no/offentlig-sektor/artikler-og-publikasjoner/okt-ulikhet-som-folge-av-skatteendringer-de-siste-arene">SSB: skatteendringer 2013–2019 og ulikhet</a></li>
+        <li><a href="https://www.ssb.no/en/inntekt-og-forbruk/skatt-for-personer/artikler/tax-redistributional-effects-2021-2025">SSB: skattesystemets omfordeling 2021–2025</a></li>
+        <li><a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skattesatser-2026/id3121978/">Skattesatser 2026</a>, <a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skattesatser-2021/id2767458/">2021</a> og <a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/">forslag 2027</a></li>
+        <li><a href="https://www.smartepenger.no/kalkulatorer/1282-skatteforklaring-2013">Smartepenger: skatteregler 2013</a> og <a href="https://www.smartepenger.no/skatt/621-formuesskatt">formuesskatt over tid</a></li>
+        <li><a href="https://www.smartepenger.no/95-lan/298-rentefradrag-pa-skatten">Smartepenger: rentefradragets verdi 2013–2026</a></li>
+        <li><a href="https://www.nav.no/barnetrygd">Nav: barnetrygdsatser</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/historisk-billig-barnehage/id2997094/">Regjeringen: makspris barnehage</a> og <a href="https://www.ssb.no/utdanning/artikler-og-publikasjoner/hoyere-prisvekst-for-sfo-enn-for-barnehage">SSB om makspris 2013–2017</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/60-000-elever-far-billigere-sfo-og-7000-barn-far-gratis-barnehage/id2984316/">Regjeringen: gratis SFO og kostnader</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/folketrygdens-utgifter/id2456725/">Regjeringen: grunnpensjon for gifte (2016)</a></li>
+        <li><a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2021-2022/inns-202122-194l/?m=2">Stortinget: ny pensjonsregulering</a></li>
+        <li><a href="https://www.nav.no/no/nav-og-samfunn/statistikk/pensjon-statistikk/relatert-informasjon/arkiv.alderspensjon.desember-2025">Nav: gjennomsnittlig alderspensjon 2025</a></li>
+        <li><a href="https://www.ssb.no/arbeid-og-lonn/lonn-og-arbeidskraftkostnader/artikler/hva-er-vanlig-lonn-i-norge">SSB: gjennomsnittslønn 2025</a></li>
+        <li><a href="https://www.regjeringen.no/no/statsbudsjett/2025/statsbudsjettet-2025-skatter-og-avgifter/statsbudsjettet-2025-provenyvirkninger-av-vedtatte-skatte-og-avgiftsendringer-for-2025/id3057678/">Finansdepartementet: avvikling av ekstra arbeidsgiveravgift</a></li>
+        <li><a href="https://www.dnb.no/dnbnyheter/no/bors-og-marked/hoyere-skatt-for-aksjesparere">DNB: formues- og utbytteskatt 2022</a></li>
+        <li><a href="https://www.ssb.no/bank-og-finansmarked/finansinstitusjoner-og-andre-finansielle-foretak/statistikk/banker-og-kredittforetak/artikler/unge-sparer-mindre-i-bsu">SSB: endringer i BSU</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/senker-kravet-til-egenkapital-for-boliglan/id3077641/">Regjeringen: egenkapitalkrav 10 %</a></li>
+        <li><a href="https://www.regjeringen.no/no/tema/energi/stromstotte/id2900232/">Regjeringen: strømstøtte</a> og <a href="https://www.tu.no/artikler/norgespris-maksgrense-pa-4000-kwh-i-maneden/558704">TU: kostnad Norgespris</a></li>
+        <li><a href="https://www.unio.no/wp-content/uploads/2020/09/Unios-notatserie-6-2020.pdf">Unio: underreguleringen i 2020</a></li>
+        <li><a href="https://www.udi.no/en/latest/svak-okning-i-antall-asylsokere">UDI: asylsøkere 2015–2021</a>, <a href="https://www.udi.no/en/latest/har-ankommet-92-000-ukrainere/">ukrainere 2023–2024</a> og <a href="https://www.udi.no/aktuelt/stor-usikkerhet-rundt-fremtidig-innvandring/">2025</a></li>
+        <li><a href="https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/artikler/flere-barn-med-vedvarende-lavinntekt-i-2024">SSB: barn med vedvarende lavinntekt</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/pressemelding-fra-utvalg-om-innvandringens-konsekvenser/id2537112/">NOU 2017: 2 Integrasjon og tillit</a> og <a href="https://www.ssb.no/offentlig-sektor/artikler-og-publikasjoner/kostnaden-for-det-offentlige-av-flere-innvandrere">SSB om innvandring og offentlige finanser</a></li>
+        <li><a href="https://www.ssb.no/arbeid-og-lonn/sysselsetting/artikler/45-prosent-av-ukrainske-flyktninger-var-sysselsatt-i-2024">SSB: sysselsetting blant ukrainske flyktninger</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/regjeringen-vil-bruke-3-milliarder-mer-pa-psykisk-helse/id2983719/">Opptrappingsplan for psykisk helse 2023–2033</a> og <a href="https://www.regjeringen.no/no/dokumenter/prop.-121-s-20182019/id2652917/">for barn og unge 2019–2024</a></li>
+        <li><a href="https://www.helsedirektoratet.no/statistikk/opptrappingsplan-for-psykisk-helse-utvikling-og-status-for-resultatmalene/faerre-selvrapporterte-psykiske-helseplager">Helsedirektoratet: unges psykiske plager</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/18-000-farre-innbyggere-uten-fast-lege-pa-en-maned/id3172479/">Regjeringen: innbyggere uten fastlege 2026</a></li>
+        <li><a href="https://www.helsedirektoratet.no/tema/leve-hele-livet-kvalitetsreformen-for-eldre">Helsedirektoratet: Leve hele livet og Bo trygt hjemme</a></li>
+        <li><a href="https://www.regjeringen.no/no/tema/helse-og-omsorg/psykisk-helse/innsikt/forebyggings-og-behandlingsreforma-for-rusfeltet/id3066643/">Regjeringen: rusreformen</a></li>
+        <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2022-2023/inns-202223-248s/?m=1">Stortinget: fritidskortet</a></li>
+        <li><a href="https://cms12.regjeringen.no/contentassets/2561f66481104220851f1153e927453a/no/docx/prp202220230118000ddddocx.docx">Prop. 118 S (2022–2023): Ukraina-relaterte utgifter</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/ap-regjeringen-strammer-inn-reglene-for-fordrevne-fra-ukraina-menn-mellom-18-og-60-ar-far-ikke-lenger-kollektiv-beskyttelse/id3155103/">Regjeringen: innstramminger for ukrainere</a> og <a href="https://www.regjeringen.no/no/aktuelt/regjeringen-foreslar-a-redusere-antallet-overforingsflyktninger-fra-1-000-til-200/id3057429/">kvoteflyktninger</a></li>
+        <li><a href="https://snl.no/asylsituasjonen_i_Norge_fra_2015">SNL: asylsituasjonen fra 2015</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/14-dager-kortere-ventetid-for-pasientene/id2543685/">Regjeringen: ventetider 2013–2016</a>, <a href="https://www.stortinget.no/globalassets/pdf/dokumentserien/2024-2025/dok15-202425-2923-vedlegg.pdf">2019–2024</a> og <a href="https://www.fhi.no/nyheter/2026/ventetider-og-aktivitet-i-spesialisthelsetjenesten-i-2025/">FHI 2025</a></li>
+        <li><a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2022-2023/inns-202223-104l/?m=0">Stortinget: avvikling av fritt behandlingsvalg</a> og <a href="https://www.regjeringen.no/no/dokumenter/nou-2026-12/id3190350/?ch=4">NOU 2026: 12 om evalueringen</a></li>
+        <li><a href="https://arbeidogvelferd.nav.no/asset/2024/3/06-0324-Arbeid_og_velferd-Reverserte%20AAP-regler.%20Igjen%20lettere%20%C3%A5%20forlenge.pdf">Nav: endringer i AAP 2018 og 2022</a></li>
+        <li><a href="https://www.nav.no/no/nav-og-samfunn/statistikk/aap-nedsatt-arbeidsevne-og-uforetrygd-statistikk/uforetrygd/diagnoser-uforetrygd">Nav: unge uføre</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/foreslar-a-holde-barnetrygden-utenfor-ved-beregning-av-okonomisk-stona/id2907742/">Regjeringen: barnetrygd og sosialhjelp</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/forenkler-frikortordningen-slar-sammen-egenandelstak-1-og-2/id2768677/">Egenandelstak 2021</a> og <a href="https://www.helsedirektoratet.no/rundskriv/folketrygdloven-kap-5/rundskriv-til-folketrygdloven--5-3--egenandelstak/egenandelstaket-og-rammene-for-frikortordningen">2026</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/nye-regler-innforing-av-larernorm-i-grunnskolen/id2606134/">Regjeringen: lærernorm 2018</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/nar-samfunnet-skal-vare-den-trygge-voksne/id3184713/">Støre om barnevernet</a> og <a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-333s/?all=true">Stortinget om institusjonsbarnevernet</a></li>
+        <li><a href="https://cms12.regjeringen.no/contentassets/7b4babe05ca54578bee9dde5336db534/bakgrunnstekst-3-finanspolitikken-2020-2022.pdf">Finansdepartementet: oljepengebruk 2019–2022</a> og <a href="https://www.regjeringen.no/no/dokumenter/meld.-st.-2-20252026/id3159616/?ch=3">2026</a></li>
+        <li><a href="https://www.regjeringen.no/contentassets/355df517723140c99c2615b96c792452/nn-no/pdfs/stm202520260010000dddpdfs.pdf">Meld. St. 10 (2025–2026): realvekst i pensjon og minste pensjonsnivå</a></li>
+        <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=35411">Stortinget: skattefradrag for pensjon 2013</a> og <a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2012-2013/inns-201213-004/3/">minstefradrag 2013</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/na-far-minstepensjonistene-mer-a-rutte-med/id3173068/">Regjeringen: minstepensjon +8 000 kr (2026)</a></li>
+        <li><a href="https://www.nav.no/_/attachment/download/ac48cb55-599a-4203-9c30-0dc453b9dc1c:9bab5185f1929bfca6f8f5f9337ad8166b0fb15c/202606_A040%20Arbeidssokere.%20Arbeidsmarkedsstatus.%20Tidsserie%20maaned.pdf">Nav: helt ledige, månedstall</a> og <a href="https://www.regjeringen.no/no/dokumenter/nou-2026-5/id3155079/?ch=8">NOU 2026: 5 (ledighet 2025)</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/inviterer-til-samarbeid-om-a-bekjempe-bostedsloshet/id3167124/">Regjeringen: 4 197 bostedsløse (2025)</a> og <a href="https://www.regjeringen.no/no/aktuelt/farre-hjemlose-enn-noen-gang-men-vi-er-ikke-i-mal/id2846934/">tidligere kartlegginger</a></li>
+        <li><a href="https://www.oslomet.no/no/forskning/forskningsnyheter/dobling-barn-bostedslose">OsloMet/NIBR: bostedsløse barn 2025</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/regjeringen-foreslar-a-avvikle-karensperioden-i-aap/id2912351/">Regjeringen: karensåret i AAP avvikles</a> og <a href="https://www.oslomet.no/om/kai-kronikken/ventearet">OsloMet: venteåret</a></li>
+        <li><a href="https://www.nav.no/no/nav-og-samfunn/kunnskap/forskningsrapporter-og-evalueringer-finansiert-av-nav/sykefravaer-og-arbeidsmiljo-rapportarkiv2/effektanalyse-av-redusert-minstesats-for-mottakere-av-arbeidsavklaringspenger-aap-under-25-ar-og-avvikling-av-ung-ufor-tillegget">Frisch/Nav: lavere AAP for unge</a> og <a href="https://www.regjeringen.no/no/aktuelt/nytt-ungdomsprogram-fra-hosten-skal-fa-flere-unge-i-arbeid/id3093044/">ungdomsprogrammet</a></li>
+        <li><a href="https://www.ks.no/horingssvar/horingssvar-om-forslag-til-endringer-i-arbeidsavklaringspenger/">KS: høringssvar om AAP (2022)</a></li>
+        <li><a href="https://www.nav.no/no/nav-og-samfunn/kunnskap/analyser-fra-nav/arbeid-og-velferd/arbeid-og-velferd/arbeid-og-velferd-nr.3-2022/betydelig-reduksjon-i-barnetillegget-for-ufore-etter-innforing-av-maksgrense">Nav: barnetillegget for uføre</a>, <a href="https://arbeidogvelferd.nav.no/asset/issue/2025/01/04-0125-Arbeid_og_velferd_innføring av øvre grense for uføretrygd og barnetillegg.pdf">effekten av taket</a> og <a href="https://www.regjeringen.no/no/aktuelt/foreslar-nytt-og-enklere-barnetillegg-til-uforetrygd/id3167383/">nytt forslag</a></li>
+        <li><a href="https://www.altinget.no/statogstyring/artikkel/usosialt-sa-ap-da-solberg-regjeringen-endret-ufoeres-barnetillegg-naa-varsler-de-selv-endringer">Altinget: uføres barnetillegg</a></li>
+        <li><a href="https://www.ssb.no/sosiale-forhold-og-kriminalitet/trygd-og-stonad/statistikk/uforetrygdede/artikler/uendret-andel-uforetrygdede">SSB: uføretrygdede 2025</a></li>
+        <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2020-2021/inns-202021-045l/?m=2">Stortinget: ferietillegg i dagpenger</a>, <a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2020-2021/inns-202021-357s/?all=true">midlertidig ferietillegg 2021</a> og <a href="https://nav.no/_/attachment/inline/345dbc97-b7fd-4d33-a1b5-eea1ad71be66:b987dc10aaf5c1b05840fb12df5a8d7491153d16/Presentasjon%20-%20Regelendringer%20og%20satser%20fra%20januar%202024.pdf">Nav: satser 2024</a></li>
+        <li><a href="https://www.ssb.no/sosiale-forhold-og-kriminalitet/trygd-og-stonad/statistikk/okonomisk-sosialhjelp/artikler/stadig-flere-mottar-okonomisk-sosialhjelp">SSB: sosialhjelp 2024</a>, <a href="https://www.ssb.no/sosiale-forhold-og-kriminalitet/trygd-og-stonad/statistikk/okonomisk-sosialhjelp/artikler/over-halvparten-av-nyankomne-flyktninger-mottar-sosialhjelp">2014</a> og <a href="https://arbeidogvelferd.nav.no/asset/issue/2025/02/013_0225_Arbeid_og_velferd-sosialhjelp2024_v4.pdf">Nav: ukrainere og sosialhjelp</a></li>
+        <li><a href="https://www.regjeringen.no/no/aktuelt/foreslar-a-holde-barnetrygden-utenfor-ved-beregning-av-okonomisk-stona/id2907742/">Regjeringen: barnetrygd utenfor sosialhjelpen</a></li>
+        <li><a href="https://snl.no/bost%C3%B8tte">SNL: midlertidige endringer i bostøtten</a></li>
+        <li><a href="https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/artikler/flere-barn-med-vedvarende-lavinntekt-i-2024">SSB: vedvarende lavinntekt 2024</a> og <a href="https://www.regjeringen.no/contentassets/fdb5389765e64c1b9d09eeec9d9bffc4/kap_6_nb_2027-filer/sheet019.htm">tidsserie</a></li>
+        <li><a href="https://fhi.no/nettpub/narkotikainorge/konsekvenser-av-narkotikabruk/narkotikautloste-dodsfall">FHI: overdosedødsfall 2013–2023</a> og <a href="https://www.helsedirektoratet.no/nyheter/nedgang-i-antall-overdosedodsfall-i-2025">Helsedirektoratet: 2025</a></li>
+        <li><a href="https://www.nav.no/no/nav-og-samfunn/statistikk/aap-nedsatt-arbeidsevne-og-uforetrygd-statistikk/tabeller/mottakere-av-uforetrygd-gjennomsnittlig-arlig-pensjon-etter-kjonn-og-ytelse.pr.30.06.2017-2026.belop-i-kroner">Nav: gjennomsnittlig uføretrygd 2026</a>, <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-rett-skatt/arbeid-trygd-og-pensjon/pensjon-og-uforetrygd/uforetrygd/">Skatteetaten: skatt på uføretrygd</a> og <a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/Skattesatser-2015/id2005680/">skattesatser 2015</a></li>
+        <li><a href="https://www.dagbladet.no/nyheter/gar-etter-hadia-seire/75714877">Dagbladet: skattekutt under Solberg</a> og <a href="https://www.ssb.no/offentlig-sektor/artikler-og-publikasjoner/okt-ulikhet-som-folge-av-skatteendringer-de-siste-arene">SSB: skatteendringer og ulikhet</a></li>
+        <li><a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2019-2020/inns-201920-278s/?m=2">Stortinget: kostnader ved regionreformen</a>, <a href="https://www.dagbladet.no/nyheter/sloseri/78314100">Dagbladet: «sløseri» ved oppløsning</a> og <a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=87383">kostnad ved deling</a></li>
+        <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=85677">Stortinget: kostnaden for nytt regjeringskvartal</a> og <a href="https://www.bygg.no/files/2026/04/27/Nytt Regjeringskvartal.pdf">Byggeindustrien: byggetrinn 1</a></li>
+        <li><a href="https://www.altinget.no/lovebakken/artikkel/sterk-kritikk-av-helseplattformen-her-er-det-mye-som-har-gaatt-galt">Altinget: Riksrevisjonen om Helseplattformen</a> og <a href="https://digi.no/nyhetsstudio/59339">driftskostnader</a></li>
+        <li><a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2021-2022/inns-202122-406s/?all=true">Stortinget: Riksrevisjonen om Akson</a> og <a href="https://tidsskriftet.no/node/63017/pdf">Tidsskriftet</a></li>
+        <li><a href="https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2021-2022/inns-202122-327s/?m=1">Stortinget: kritikk av jernbanereformen</a></li>
+        <li><a href="https://www.altinget.no/statogstyring/artikkel/-det-er-forferdelig-daarlig-politisk-haandverk">Altinget: kostnad for fritt behandlingsvalg</a> og <a href="https://www.regjeringen.no/no/aktuelt/evaluering-av-fritt-behandlingsvalg-fornoyde-men-fa-pasienter/id2868527/">evalueringen</a></li>
+        <li><a href="https://www.dagbladet.no/meninger/uhemmet-skryt/74051301">Sp om konsulenter i politiet</a> og <a href="https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2023-2024/inns-202324-198s.pdf">Riksrevisjonen: digitalisering i politiet</a></li>
+        <li><a href="https://www.stortinget.no/globalassets/pdf/dokumentserien/2020-2021/dok3-202021-010.pdf">Riksrevisjonen: koronastøtte til næringslivet</a>, <a href="https://stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=85073">kontrollkomiteen</a> og <a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2021-2022/refs-202122-02-01?m=3">Rødt</a></li>
+        <li><a href="https://www.altinget.no/statogstyring/artikkel/vedum-forlot-rekordstort-politisk-regjeringsapparat">Altinget: regjeringsapparatet</a> og <a href="https://www.dagbladet.no/nyheter/bryter-lofte-ny-rekord/81135717">Dagbladet: 94 politikere</a></li>
+        <li><a href="https://www.tu.no/nyhetsstudio/91917">TU/NTB: oljepengebruken 2026</a>, <a href="https://www.altinget.no/artikkel/arnstad-sp-og-aasrud-ap-hoeyre-stiller-seg-paa-sidelinja">Ap og Sp om Høyres kritikk</a> og <a href="https://www.stortinget.no/stid/2026/si261005-01.html">Frp i Stortinget</a></li>
+        <li><a href="https://www.altinget.no/statogstyring/artikkel/utfordret-energiministeren-paa-norgespris-ikke-en-ansvarlig-energipolitikk">Altinget: Høyre om Norgespris</a> og <a href="https://www.altinget.no/artikkel/forsvarer-enorm-stroemstoette-oekning-hvis-ikke-mister-systemet-all-legitimitet">kostnaden i 2026</a></li>
+        <li><a href="https://www.altinget.no/statogstyring/artikkel/sedimentert-sloeseri-om-offentlig-konsulentbruk-og-forsoekene-paa-aa-redusere-den">Altinget: konsulentbruk</a>, <a href="https://www.tu.no/nyhetsstudio/96478">TU: 12,7 mrd kr i 2024</a> og <a href="https://digi.no/nyhetsstudio/49046">digi.no</a></li>
+        <li><a href="https://www.affarsvarlden.se/artikel/norska-batterihoppet-i-konkurs-5-miljarder-borta">Affärsvärlden: Morrow</a>, <a href="https://www.altinget.no/artikkel/frp-oensker-kontrollsak-om-morrow-kan-faa-stoette-fra-roedt">Frp vil ha kontrollsak</a> og <a href="https://www.climatechangenews.com/2026/05/26/after-another-battery-startup-bankruptcy-can-europe-ever-cut-reliance-on-china/">batteripriser</a></li>
+        <li><a href="https://www.altinget.no/arbeidsliv/artikkel/en-del-av-krisen-i-barnevernet-skyldes-regjeringens-politikk">Altinget: kostnader i barnevernet</a> og <a href="https://www.regjeringen.no/no/dokumenter/omradegjennomgang-av-det-statlige-barnevernet/id3084027/">områdegjennomgangen</a></li>
+        <li><a href="https://www.tu.no/nyhetsstudio/81712">NTB: KrF om billigere barnehage</a></li>
+        <li><a href="https://www.stortinget.no/globalassets/pdf/dokumentserien/2024-2025/dok15-202425-2770-vedlegg.pdf">Stortinget: kostnad for gratis ferje</a>, <a href="https://stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Referater/Stortinget/2023-2024/refs-202324-12-19/?m=8">debatten</a> og <a href="https://www.dagbladet.no/nyheter/okonomisk-kaos/83752656">Dagbladet</a></li>
+        <li><a href="https://www.stortinget.no/globalassets/pdf/dokumentserien/2024-2025/dok3-202425-015.pdf">Riksrevisjonen: barne- og ungdomskriminalitet</a></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+<footer class="band foot"><div class="wrap">Laget november 2026. Tall fra offentlige kilder og egne beregninger. Beregningene er forenklede og ikke skatterådgivning.</div></footer>
+
+<script>
+{
+const W13=1.575,W21=1.258,P13=1.474,P21=1.219;
+const R={
+ r13:{id:'r13',navn:'2013-regler',alm:.28,pf:47150*W13,minR:.40,minMax:81300*W13,tl:.078,tn:.11,tp:.047,nedre:39600*W13,trinn:[[509600*W13,.09],[828300*W13,.12]],bt:[970*P13,970*P13],bhg:2330*P13,bhg3:.5,sfo:22000,bsuR:.20,bsuCap:20000*P13,bsuEier:true,fR:.011,fFra:870000*W13,fTopp:null,aksje:1,sel:.28,utb:.28,pens:{minR:.26,minMax:68050*W13,max:30300*W13,g1:170750*W13,s1:.153,g2:259800*W13,s2:.06},np:false},
+ r21:{id:'r21',navn:'Solberg (2021)',alm:.22,pf:52450*W21,minR:.46,minMax:106750*W21,tl:.082,tn:.114,tp:.051,nedre:59650*W21,trinn:[[184800*W21,.017],[260100*W21,.04],[651250*W21,.132],[1021550*W21,.162]],bt:[1654*P21,1054*P21],bhg:3315*P21,bhg3:.5,sfo:22000,bsuR:.20,bsuCap:27500*P21,bsuEier:false,fR:.0085,fFra:1500000*W21,fTopp:null,aksje:.55,sel:.22,utb:.22*1.44,pens:{minR:.32,minMax:88700*W21,max:32620*W21,g1:206050*W21,s1:.167,g2:310700*W21,s2:.06},np:false},
+ r26:{id:'r26',navn:'Støre (2026)',alm:.22,pf:114540,minR:.46,minMax:95700,tl:.076,tn:.108,tp:.051,nedre:99650,trinn:[[226100,.017],[318300,.04],[725050,.137],[980100,.168],[1467200,.178]],bt:[2012,2012],bhg:1200,bhg3:0,sfo:0,bsuR:.10,bsuCap:27500,bsuEier:false,fR:.010,fFra:1900000,fTopp:[21500000,.011],aksje:.80,sel:.22,utb:.22*1.72,pens:{minR:.40,minMax:75400,max:39100,g1:294200,s1:.191,g2:437100,s2:.06},np:true}
+};
+const W15=W13/(1.031*1.028),P15=P13/(1.020*1.021);
+const R15={id:'r15',navn:'2015-regler',alm:.27,pf:50400*W15,minR:.43,minMax:89050*W15,tl:.082,tn:.114,tp:.051,nedre:49650*W15,trinn:[[550550*W15,.09],[885600*W15,.12]],bt:[970*P15,970*P15],fR:.0085,fFra:1200000*W15,fTopp:null,np:false};
+const RK=['r13','r21','r26'];
+const kr=x=>(x<0?'−':'')+Math.round(Math.abs(x)).toLocaleString('nb-NO')+' kr';
+const kn=x=>(x<0?'−':'')+Math.round(Math.abs(x)).toLocaleString('nb-NO');
+const sk=x=>(x>0?'+':x<0?'−':'±')+Math.round(Math.abs(x)).toLocaleString('nb-NO');
+const trinnskatt=(r,p)=>{let s=0;const t=r.trinn;for(let i=0;i<t.length;i++){const lo=t[i][0],hi=i+1<t.length?t[i+1][0]:Infinity;if(p>lo)s+=(Math.min(p,hi)-lo)*t[i][1]}return s};
+const trygd=(r,p,s)=>p<=r.nedre?0:Math.min(s*p,.25*(p-r.nedre));
+const formuesskatt=(r,n)=>{const g=n-r.fFra;if(g<=0)return 0;let s=g*r.fR;if(r.fTopp&&n>r.fTopp[0])s+=(n-r.fTopp[0])*(r.fTopp[1]-r.fR);return s};
+function pskatt(r,o){
+ const type=o.type||'lonn',inn=o.inn||0,renter=o.renter||0,fr=o.fradrag||0;let minst=0,sats=r.tl;
+ if(type==='lonn')minst=Math.min(r.minR*inn,r.minMax);
+ if(type==='naering')sats=r.tn;
+ if(type==='pensjon'){if(!r.pens)return null;minst=Math.min(r.pens.minR*inn,r.pens.minMax);sats=r.tp}
+ const g=inn-minst-renter-fr-(o.arb||0)-r.pf;const alm=Math.max(0,g)*r.alm;const almU=Math.max(0,g+renter)*r.alm;
+ const tr=trinnskatt(r,inn),ty=trygd(r,inn,sats);let pfr=0;
+ if(type==='pensjon'){const q=r.pens;pfr=q.max-q.s1*Math.max(0,Math.min(inn,q.g2)-q.g1)-q.s2*Math.max(0,inn-q.g2);pfr=Math.max(0,Math.min(pfr,alm+tr))}
+ let bsu=0;if(o.bsu&&(!o.eier||r.bsuEier))bsu=r.bsuR*Math.min(o.bsu,r.bsuCap);bsu=Math.min(bsu,Math.max(0,alm+tr));
+ return{skatt:alm+tr+ty-pfr-bsu,pfr,bsu,rv:almU-alm};
+}
+const strom=(r,i)=>r.np?Math.max(0,i.spot-50)/100*Math.min(i.kwh,60000):0;
+
+const P={
+ fam:{navn:'Barnefamilie',kort:'Par med to barn',sub:'2 × 750 000 kr, lån 4 mill.',
+  def:{innA:750000,innB:750000,lan:4000000,rente:5,avdrag:120000,bhg:1,sfo:1,andre:0,kwh:16000,spot:80,faste:32000},
+  felt:[['innA','Lønn person 1','kr'],['innB','Lønn person 2','kr'],['lan','Boliglån','kr'],['rente','Rente','%'],['bhg','Barn i barnehage','antall'],['sfo','Barn på 1.–3. trinn i SFO','antall'],['andre','Andre barn under 18','antall'],['avdrag','Avdrag per år','kr'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Andre faste utgifter per måned','kr']],
+  calc(r,i){let bhg=0;for(let k=0;k<i.bhg;k++)bhg+=r.bhg*11*(k===0?1:k===1?.7:r.bhg3);const sfo=i.sfo*r.sfo;const bt=(i.bhg*r.bt[0]+(i.sfo+i.andre)*r.bt[1])*12;const np=i.bhg+i.sfo;const ff=np?Math.min(bhg+sfo,25000+15000*(np-1)):0;const ren=i.lan*i.rente/100;const a=pskatt(r,{inn:i.innA,renter:ren/2,fradrag:ff/2}),b=pskatt(r,{inn:i.innB,renter:ren/2,fradrag:ff/2});const st=strom(r,i);
+   return{rows:[['Bruttoinntekt',i.innA+i.innB],['Skatt (inkl. rente- og foreldrefradrag)',-(a.skatt+b.skatt)],['Barnetrygd',bt],['Barnehage (makspris, 11 mnd)',-bhg],['SFO (12 t i uka)',-sfo],['Strømstøtte / Norgespris',st]],memo:[['herav verdien av rentefradraget',a.rv+b.rv]],fast:[['Renter og avdrag',-(ren+i.avdrag)],['Andre faste utgifter',-i.faste*12]]}}},
+ pen:{navn:'Pensjonist',kort:'Enslig pensjonist',sub:'Pensjon 325 000 kr',
+  def:{pensjon:325000,bank:1000000,bolig:5000000,kwh:12000,spot:80,faste:16000},
+  felt:[['pensjon','Samlet pensjon per år','kr'],['bank','Bankinnskudd','kr'],['bolig','Boligens markedsverdi','kr'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Faste utgifter per måned','kr']],
+  calc(r,i){if(!r.pens)return null;const s=pskatt(r,{type:'pensjon',inn:i.pensjon});const fs=formuesskatt(r,i.bank+i.bolig*.25);const st=strom(r,i);
+   return{rows:[['Pensjon',i.pensjon],['Inntektsskatt (etter pensjonsfradrag)',-s.skatt],['Formuesskatt (bolig til 25 %)',-fs],['Strømstøtte / Norgespris',st]],memo:[['herav skattefradrag for pensjon',s.pfr]],fast:[['Faste utgifter',-i.faste*12]]}}},
+ ung:{navn:'Ung voksen',kort:'27 år, i jobb',sub:'Lønn 550 000 kr, BSU',
+  def:{inn:550000,bsu:27500,eier:0,lan:3000000,rente:5,arb:0,kwh:8000,spot:80,faste:24000},
+  felt:[['inn','Lønn per år','kr'],['bsu','Innskudd på BSU per år','kr'],['eier','Har kjøpt bolig','ja/nei'],['lan','Boliglån (hvis eier)','kr'],['rente','Rente','%'],['arb','Trukket ut i forsøk med arbeidsfradrag','ja/nei'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Husleie eller boutgifter og andre faste utgifter per måned','kr']],
+  calc(r,i){const ren=i.eier?i.lan*i.rente/100:0;const s=pskatt(r,{inn:i.inn,renter:ren,bsu:i.bsu,eier:!!i.eier,arb:(i.arb&&r.id==='r26')?57000:0});const st=strom(r,i);
+   return{rows:[['Lønn',i.inn],['Skatt (inkl. BSU-fradrag)',-s.skatt],['Strømstøtte / Norgespris',st]],memo:[['herav BSU-fradrag',s.bsu],['herav verdien av rentefradraget',s.rv]],fast:[['Renter (hvis eier)',-ren],['Faste utgifter',-i.faste*12]]}}},
+ enk:{navn:'Næringsdrivende (ENK)',kort:'Enkeltpersonforetak',sub:'Overskudd 650 000 kr',
+  def:{overskudd:650000,lan:2500000,rente:5,kwh:16000,spot:80,faste:26000},
+  felt:[['overskudd','Overskudd i foretaket','kr'],['lan','Boliglån','kr'],['rente','Rente','%'],['kwh','Strømforbruk hjemme per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Faste private utgifter per måned','kr']],
+  calc(r,i){const ren=i.lan*i.rente/100;const s=pskatt(r,{type:'naering',inn:i.overskudd,renter:ren});const st=strom(r,i);
+   return{rows:[['Næringsinntekt',i.overskudd],['Skatt (trygdeavgift næring, trinnskatt m.m.)',-s.skatt],['Strømstøtte / Norgespris (hjemme)',st]],memo:[['herav verdien av rentefradraget',s.rv]],fast:[['Renter',-ren],['Faste private utgifter',-i.faste*12]]}}},
+ as:{navn:'Eier av aksjeselskap',kort:'AS-eier',sub:'Lønn 650 000 + utbytte, aksjer 10 mill.',
+  def:{lonn:650000,resultat:1500000,aksjer:10000000,annen:1500000,faste:35000},
+  felt:[['lonn','Lønn fra eget selskap','kr'],['resultat','Selskapets overskudd før skatt (alt tas ut som utbytte)','kr'],['aksjer','Verdi av aksjene','kr'],['annen','Annen netto formue (formuesverdi)','kr'],['faste','Faste private utgifter per måned','kr']],
+  calc(r,i){const l=pskatt(r,{inn:i.lonn});const sel=i.resultat*r.sel,utb=i.resultat-sel,us=utb*r.utb,fs=formuesskatt(r,i.aksjer*r.aksje+i.annen);
+   return{rows:[['Lønn',i.lonn],['Skatt på lønn',-l.skatt],['Utbytte (etter selskapsskatt)',utb],['Skatt på utbytte',-us],['Formuesskatt',-fs]],memo:[['Selskapsskatt betalt av selskapet',sel],['Samlet skatt person + selskap',l.skatt+us+fs+sel]],fast:[['Faste private utgifter',-i.faste*12]]}}}
+};
+P.ufo={navn:'Uføretrygdet',kort:'Enslig, 100 % ufør',sub:'Uføretrygd 390 000 kr (fra 2015)',
+  navnFor:{r13:'2015-regler'},solLabel:'Solberg-perioden (2015 → 2021)',
+  def:{ufo:390000,barn:0,bank:100000,kwh:10000,spot:80,faste:18000},
+  felt:[['ufo','Uføretrygd per år','kr'],['barn','Barn over 6 år','antall'],['bank','Bankinnskudd','kr'],['kwh','Strømforbruk per år','kWh'],['spot','Spotpris inkl. mva','øre'],['faste','Faste utgifter per måned','kr']],
+  calc(r0,i){const r=r0.id==='r13'?R15:r0;const s=pskatt(r,{inn:i.ufo});const fs=formuesskatt(r,i.bank);const st=strom(r,i);const bt=i.barn*r.bt[1]*12;
+   return{rows:[['Uføretrygd',i.ufo],['Skatt (som på lønn)',-s.skatt],['Barnetrygd',bt],['Formuesskatt',-fs],['Strømstøtte / Norgespris',st]],memo:[],fast:[['Faste utgifter',-i.faste*12]]}}};
+const ORDER=['fam','pen','ung','enk','as','ufo'];
+const S={};for(const k of ORDER){S[k]={...P[k].def};try{const v=JSON.parse(localStorage.getItem('rg-'+k)||'null');if(v)Object.assign(S[k],v)}catch(e){}}
+let cur='fam';try{cur=localStorage.getItem('rg-tab')||'fam';if(!P[cur])cur='fam'}catch(e){}
+
+const disp=(k,rk)=>{const c=P[k].calc(R[rk],S[k]);return c?c.rows.reduce((a,b)=>a+b[1],0):null};
+
+function drawPic(){
+ const data=ORDER.map(k=>{const v=RK.map(rk=>disp(k,rk));const base=v[0]!==null?v[0]:v[1];return{k,v:v.map(x=>x===null?null:x-base),noBase:v[0]===null}});
+ let lo=0,hi=0;data.forEach(d=>d.v.forEach(x=>{if(x!==null){lo=Math.min(lo,x);hi=Math.max(hi,x)}}));
+ const step=hi-lo>150000?50000:hi-lo>60000?20000:10000;lo=Math.floor(lo/step)*step-step*.2;hi=Math.ceil(hi/step)*step+step*.2;
+ const X=x=>((x-lo)/(hi-lo)*100).toFixed(2)+'%';
+ const cols=['var(--base)','var(--sol)','var(--sto)'];
+ document.getElementById('db').innerHTML=data.map(d=>{
+  const p=P[d.k];let seg='',dots='';
+  const pts=d.v.map((x,i)=>x===null?null:[x,i]).filter(Boolean);
+  for(let i=1;i<pts.length;i++){const a=pts[i-1][0],b=pts[i][0];seg+=`<div class="seg" style="left:${X(Math.min(a,b))};width:calc(${X(Math.max(a,b))} - ${X(Math.min(a,b))});background:${cols[pts[i][1]]}"></div>`}
+  pts.forEach(([x,i])=>{dots+=`<div class="dot" title="${R[RK[i]].navn}: ${sk(x)} kr" style="left:${X(x)};background:${cols[i]}"></div>`});
+  const d1=d.noBase?null:d.v[1],d2=d.v[2]-d.v[1];
+  return `<div class="lab">${p.navn}<small>${p.sub}</small></div><div class="trk"><div class="zero" style="left:${X(0)}"></div>${seg}${dots}</div><div class="val"><div style="color:var(--sol)">Solberg: ${d1===null?'ikke regnet':sk(d1)+' kr'}</div><div style="color:var(--sto)">Støre: ${sk(d2)} kr</div></div>`}).join('');
+ let ax='';for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){ax+=`<span style="left:${X(t)}">${t===0?'0':(t>0?'+':'−')+Math.abs(t/1000)+'k'}</span>`}
+ document.getElementById('axis').innerHTML=ax;
+}
+
+function drawTabs(){document.getElementById('tabs').innerHTML=ORDER.map(k=>`<button role="tab" id="tab-${k}" aria-selected="${k===cur}" data-k="${k}">${P[k].navn}</button>`).join('')}
+function drawForm(){
+ const p=P[cur],s=S[cur];
+ const f=p.felt.map(([id,l,u])=>u==='ja/nei'?`<label class="chk"><input type="checkbox" id="f-${id}" data-id="${id}" ${s[id]?'checked':''}>${l}</label>`:u==='antall'?`<label for="f-${id}">${l}<select id="f-${id}" data-id="${id}">${[0,1,2,3].map(n=>`<option ${s[id]==n?'selected':''}>${n}</option>`).join('')}</select></label>`:`<label for="f-${id}">${l} (${u})<input type="number" inputmode="decimal" id="f-${id}" data-id="${id}" value="${s[id]}" step="${u==='%'?0.25:u==='øre'?5:u==='kWh'?500:1000}" min="0"></label>`).join('');
+ document.getElementById('form').innerHTML=`<h3 style="margin:0">${p.kort}</h3>${f}<button class="btn" id="reset" type="button">Tilbakestill til eksempel</button>`;
+}
+function drawRes(){
+ const p=P[cur];const C=RK.map(rk=>p.calc(R[rk],S[cur]));
+ const has=C.map(c=>!!c);const NV=rk=>(p.navnFor&&p.navnFor[rk])||R[rk].navn;const hd=RK.map((rk,i)=>`<th class="n ${i===1?'th-sol':i===2?'th-sto':''}">${NV(rk)}</th>`).join('');
+ const ref=C.find(Boolean);
+ const cell=(c,j,key)=>c?`<td class="n">${kn(c[key][j][1])}</td>`:`<td class="n">–</td>`;
+ let h='';ref.rows.forEach((row,j)=>{h+=`<tr><td>${row[0]}</td>${C.map(c=>cell(c,j,'rows')).join('')}</tr>`});
+ const D=C.map(c=>c?c.rows.reduce((a,b)=>a+b[1],0):null);
+ h+=`<tr class="sum"><td>Disponibelt etter politikkavhengige poster</td>${D.map(x=>`<td class="n">${x===null?'–':kn(x)}</td>`).join('')}</tr>`;
+ ref.memo.forEach((row,j)=>{h+=`<tr class="memo"><td>${row[0]}</td>${C.map(c=>c?`<td class="n">${kn(c.memo[j][1])}</td>`:'<td class="n">–</td>').join('')}</tr>`});
+ ref.fast.forEach((row,j)=>{h+=`<tr><td>${row[0]}</td>${C.map(c=>cell(c,j,'fast')).join('')}</tr>`});
+ const O=C.map((c,i)=>c?D[i]+c.fast.reduce((a,b)=>a+b[1],0):null);
+ h+=`<tr class="sum"><td>Til overs per år</td>${O.map(x=>`<td class="n">${x===null?'–':kn(x)}</td>`).join('')}</tr><tr class="sum"><td>Til overs per måned</td>${O.map(x=>`<td class="n">${x===null?'–':kn(x/12)}</td>`).join('')}</tr>`;
+ const vals=O.filter(x=>x!==null),mx=Math.max(...vals.map(Math.abs),1);
+ const cols=['var(--base)','var(--sol)','var(--sto)'];
+ const bars=RK.map((rk,i)=>O[i]===null?'':`<div class="bar"><span>${NV(rk)}</span><div class="b" style="width:${Math.max(1,Math.abs(O[i])/mx*100)}%;background:${cols[i]}"></div><span class="v">${kr(O[i]/12)}/mnd</span></div>`).join('');
+ const d1=D[0]===null?null:D[1]-D[0],d2=D[2]-D[1];
+ document.getElementById('res').innerHTML=`<div class="scroll"><table><thead><tr><th>Kroner per år (2026-nivå)</th>${hd}</tr></thead><tbody>${h}</tbody></table></div>
+ <div class="delta"><div><span>${p.solLabel||'Solberg-perioden (2013 → 2021)'}</span><b style="color:var(--sol)">${d1===null?'ikke regnet':sk(d1)+' kr/år'}</b></div><div class="s"><span>Støre-perioden (2021 → 2026)</span><b style="color:var(--sto)">${sk(d2)} kr/år</b></div></div>
+ <div class="bars" aria-label="Til overs per måned">${bars}</div>
+ <p class="note">Renter, avdrag og andre faste utgifter er like i alle kolonner. Forskjellene skyldes bare politikk: skatt, ytelser, barnehage- og SFO-priser og strømstøtte.</p>`;
+}
+function drawAll(){drawPic();drawRes()}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('rg-tab',cur)}catch(x){}drawTabs();drawForm();drawRes()});
+document.getElementById('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ORDER.indexOf(cur);cur=ORDER[(i+(e.key==='ArrowRight'?1:ORDER.length-1))%ORDER.length];drawTabs();drawForm();drawRes();document.getElementById('tab-'+cur).focus()});
+document.getElementById('form').addEventListener('input',e=>{const el=e.target;if(!el.dataset.id)return;let v=el.type==='checkbox'?(el.checked?1:0):parseFloat(el.value);if(!isFinite(v)||v<0)v=0;S[cur][el.dataset.id]=v;try{localStorage.setItem('rg-'+cur,JSON.stringify(S[cur]))}catch(x){}drawAll()});
+document.getElementById('form').addEventListener('click',e=>{if(e.target.id!=='reset')return;S[cur]={...P[cur].def};try{localStorage.removeItem('rg-'+cur)}catch(x){}drawForm();drawAll()});
+
+const T5=[
+ {gov:'sol',navn:'Solberg 2013–2021',pos:[
+  ['Lavere inntektsskatt (skattereformen)','Alminnelig inntekt 28 → 22 %, trinnskatt i stedet for toppskatt.','13,8 mrd kr i lettelse for personer (2013–2018, 2018-kroner)',{F:'+',P:'+',U:'+',N:'+',Y:'+'},'Gjelder fortsatt. Uten boliglån er gevinsten varig; med lån spises mye opp av lavere rentefradrag.'],
+  ['Lavere selskapsskatt','28 → 22 % i perioden 2014–2019.','Del av 8,8 mrd kr i lettelser i næringsbeskatningen til 2018',{N:'++'},'Ligger fast. Støre har ikke endret satsen.'],
+  ['Lavere formuesskatt','Sats 1,1 → 0,85 %, bunnfradrag 870 000 → 1,5 mill., rabatt på aksjer og driftsmidler opp til 45 %.','6,1 mrd kr til 2018. Økningen av rabatten fra 25 til 45 % alene: ca. 2,75 mrd kr i 2021',{N:'++',P:'+'},'Stort sett reversert av Støre for dem med aksjer.'],
+  ['Arveavgiften fjernet (2014)','Ingen skatt på arv eller gaver, også ved generasjonsskifte i familiebedrifter.','2,2 mrd kr i året',{N:'+',P:'+',F:'+'},'Fortsatt fjernet.'],
+  ['Høyere barnetrygd, mest for de minste','Første økning siden 1996: 970 → 1 054 kr for alle barn (2019) og 1 654 kr for barn under 6 år (2021), KrFs gjennomslag.','Om lag 3,7 mrd kr samlet løft (oppgitt i Stortinget)',{F:'+'},'Videreført og løftet videre av Støre.']],
+ neg:[
+  ['Svekket rentefradrag','Følger av lavere skattesats: hver krone i renter gir 22 øre i fradrag mot 28 øre i 2013.','Med 4 mill. kr i lån: ca. 6 000 kr mer i året ved 2,5 % rente',{F:'−',U:'−',N:'−'},'Ved 5 % rente er tapet ca. 12 000 kr i året.'],
+  ['Pensjon under lønnsveksten','Regulering med lønnsvekst minus 0,75 % videreført. Flere år med svakere kjøpekraft.','Ifølge Unio tapte pensjonistene ca. 1,1 mrd kr i trygdeoppgjøret 2020',{P:'−'},'Regelen kom med pensjonsreformen i 2011. Et enstemmig Storting endret den i januar 2021.'],
+  ['Dyrere barnehage','Makspris 2 330 → 3 315 kr i måneden; 7,7 % reell økning bare fra 2013 til 2017 (SSB).','Familiene betalte mer, staten mindre',{F:'−'},'Reversert: 1 200 kr i 2026.'],
+  ['Strammere for unge og uføre','Boliglånsforskrift (2015) med maks gjeld 5 × inntekt fra 2017, BSU-fradrag fjernet for boligeiere (2021). AAP strammet inn (2018) og kuttet for unge under 25 (2020), tak på uføres barnetillegg (2016).','Ikke budsjettkostnad for boliglånene; innsparing på trygdene',{U:'−',Y:'−'},'Egenkapitalkravet ble senket til 10 % i 2025. Karensåret og taket på barnetillegget er fjernet av Støre.'],
+  ['Høyere avgifter','Miljøavgifter opp 5,7 mrd kr og merverdiavgift opp 1,0 mrd kr til 2018. Utbytteskatten for eiere ble også økt.','+6,7 mrd kr i avgifter (2013–2018)',{F:'−',U:'−',P:'−',N:'−',Y:'−'},'CO2-avgiften trappes fortsatt opp etter Solbergs plan fra 2021.']]},
+ {gov:'sto',navn:'Støre 2021–2026',pos:[
+  ['Billigere barnehage og gratis SFO','Makspris 3 315 → 1 200 kr (700 kr i de mest spredtbygde kommunene). 12 timer gratis SFO på 1.–3. trinn, SVs gjennomslag.','Barnehage: 2,4 mrd kr (2026). SFO: ca. 1,4 + 1,55 + 0,88 mrd kr for 1., 2. og 3. trinn',{F:'++'},'Ca. 31 000 kr spart i året per barnehagebarn mot prisjustert 2021-pris, ca. 20 000 kr per SFO-barn.'],
+  ['Lavere skatt på lave og middels inntekter','Personfradrag 52 450 (2021) → 114 540 kr, lavere trygdeavgift. Høyere trinnskatt øverst.','10,5 mrd kr til og med 2025, over 4 mrd kr i 2026',{F:'+',U:'+',P:'+',N:'+',Y:'+'},'For 2027 foreslås ytterligere 6,4 mrd kr.'],
+  ['Barnetrygd lik og høyere for alle','1 054 / 1 654 kr (2021) → 2 012 kr i måneden for alle barn fra februar 2026.','Egen grov beregning: ca. 10 mrd kr i året over 2021-satsene, nominelt',{F:'++'},'Ikke foreslått økt i 2027.'],
+  ['Bedre pensjonsregulering og minstepensjon','Gjennomsnitt av lønns- og prisvekst fra 2022. Minstepensjon +8 000 kr fra 2026 i tillegg til trygdeoppgjøret.','Ikke samlet tallfestet',{P:'++'},'Endringen ble vedtatt av et enstemmig Storting i januar 2021 og gjennomført av Støre.'],
+  ['Strømstøtte og Norgespris','Støtte til husholdninger fra desember 2021, fastpris 50 øre/kWh inkl. mva fra oktober 2025.','16,4 mrd kr (2023), 3,7 mrd (2024), ca. 4,8 mrd (2025). Norgespris anslått til ca. 7 mrd kr i 2026',{F:'+',P:'+',U:'+',Y:'+'},'Avhenger av strømprisen. Norgespris øker til 56,25 øre i 2027-forslaget.']],
+ neg:[
+  ['Høyere formuesskatt','Sats 0,85 → 1,0 % (1,1 % over 21,5 mill.), aksjerabatt 45 → 20 %.','+1,7 mrd kr (2022) og ca. +2 mrd kr (2023)',{N:'−−',P:'−'},'Kritikere peker på utflytting av formuende og svakere norsk eierskap.'],
+  ['Høyere utbytteskatt','31,68 → 37,84 % på eiers hånd; 51,5 % inkludert selskapsskatt.','Del av økt eierbeskatning',{N:'−'},'Gjelder fortsatt, også i 2027-forslaget.'],
+  ['Ekstra arbeidsgiveravgift og brå skatteendringer','5 % ekstra på lønn over 750 000 kr (2023–2024), høyprisbidrag på kraft, grunnrenteskatt på havbruk.','Ca. 12 mrd kr i året for arbeidsgiveravgiften',{N:'−'},'Arbeidsgiveravgiften og høyprisbidraget er avviklet.'],
+  ['Mindre støtte til sparing','BSU-fradrag 20 → 10 % (maks 5 500 → 2 750 kr i året). Individuell pensjonssparing kuttet fra 40 000 til 15 000 kr (senere 25 000).','Små beløp per person',{U:'−',N:'−'},'Gjelder fortsatt.'],
+  ['Dyrere bil','Merverdiavgift på elbil over 500 000 kr fra 2023, over 300 000 kr i 2026 og foreslått over 150 000 kr i 2027.','Ca. 25 % av prisen over grensen',{F:'−',U:'−'},'Rentefradraget ble liggende på 22 % også da renten steg.']]}
+];
+const GN={F:'Familie',P:'Pensjonist',U:'Ung',N:'Næring',Y:'Ufør'};
+const chip=o=>Object.entries(o).map(([g,v])=>`<span class="chip ${v.includes('+')?'p':v.includes('−')?'m':''}">${GN[g]} ${v}</span>`).join('');
+const item=x=>`<li><b>${x[0]}</b><div>${x[1]}</div><div class="cost">Kostnad: <em>${x[2]}</em></div><div class="chips">${chip(x[3])}</div><div class="then">${x[4]}</div></li>`;
+document.getElementById('t5').innerHTML=T5.map(g=>`<div class="gov ${g.gov}"><h3>${g.navn}</h3><div class="sub p">Positive</div><ol class="list">${g.pos.map(item).join('')}</ol><div class="sub m">Negative</div><ol class="list">${g.neg.map(item).join('')}</ol>${g.gov==='sol'?'<p class="also">Også verdt å nevne: grunnpensjon for gifte og samboende 85 → 90 % av G (710 mill. kr bare september–desember 2016), 11 måneders studiestøtte (ca. 600 mill. kr mer i stipend), BSU utvidet til 27 500 kr i året og 300 000 kr totalt.</p>':'<p class="also">Også verdt å nevne: egenkapitalkravet for boliglån senket fra 15 til 10 % (2025), billigere tannhelse for unge voksne, forsøk med arbeidsfradrag for 100 000 unge (500 mill. kr i 2026), taket på uføres barnetillegg og karensåret i AAP fjernet (2022).</p>'}</div>`).join('');
+
+const DANA=[
+ ['Rentefradrag 28 → 22 % (Solberg)','Familie, ung, næring','Rente rundt 2–3 %: 4 mill. kr i lån kostet 5 000–7 000 kr ekstra i året.','Rente rundt 5 %: ca. 12 000 kr ekstra i året for samme lån.'],
+ ['Fjernet arveavgift (Solberg)','Næring, pensjonist','Lettere generasjonsskifte i familiebedrifter.','Fortsatt fjernet; arv går skattefritt til neste generasjon.'],
+ ['Formuesskatt ned (Solberg), opp igjen (Støre)','Næring, pensjonist med formue','2021: 0,85 % og 55 % av aksjeverdien.','2026: 1,0–1,1 % og 80 % av aksjeverdien. Formue i aksjer koster nesten dobbelt så mye i skatt.'],
+ ['Underregulering av pensjon (til 2020)','Pensjonist','Flere år med svakere kjøpekraft.','Tapet er ikke hentet inn, men ny regulering gir bedre utvikling når prisene stiger.'],
+ ['Makspris og gratis SFO (Støre)','Familie','Sparte en familie med ett barn i barnehage og ett i SFO 50 000 kr i året mot prisjusterte 2021-priser.','Videreført nominelt i 2027-forslaget, slik at verdien faller litt med prisveksten.'],
+ ['Tak på uføres barnetillegg (Solberg)','Uføre','Fra 2016 kunne uføretrygd og barnetillegg til sammen ikke overstige 95 % av tidligere inntekt.','Taket ble fjernet i 2022. Nå foreslås et fast barnetillegg fra 2027.'],
+ ['BSU halvert (Støre)','Ung','Maks fradrag 5 500 → 2 750 kr i året.','Kombinert med høye renter og boligpriser er det blitt mindre hjelp til egenkapital.'],
+ ['Strømstøtte og Norgespris (Støre)','Alle husholdninger','2023: 16,4 mrd kr i strømstøtte.','2026: Norgespris skjermer mot høye priser. Ved middels priser koster den staten mer enn den gamle strømstøtten (første kvartal: ca. 2 400 mot 550 kr per husholdning).']
+];
+document.getElementById('dana').innerHTML=DANA.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+const rl=document.getElementById('rfLan'),rr=document.getElementById('rfRente');
+function rf(){const L=+rl.value,r=+rr.value,i=L*r/100,tap=i*.06;
+ document.getElementById('rfLanV').textContent=kr(L);document.getElementById('rfRenteV').textContent=r.toLocaleString('nb-NO')+' %';
+ document.getElementById('rfOut').textContent=kr(tap)+' i året';
+ document.getElementById('rfTxt').textContent=`Så mye mer betaler du i skatt med dagens 22 % rentefradrag enn med 28 % (2013-regler), på ${kr(i)} i årlige renter. Med 2,5 % rente ville tapet vært ${kr(L*.025*.06)}.`}
+rl.addEventListener('input',rf);rr.addEventListener('input',rf);rf();
+
+
+const SOL='var(--sol)',STO='var(--sto)';
+function cbars(id,data,fmt,mx){const el=document.getElementById(id);const M=mx||Math.max(...data.map(d=>d[1]));
+ el.innerHTML=data.map(([y,v,est],i)=>{const h=v/M*100;const top=Math.min(h,88);return `<div class="cb" title="${y}: ${fmt(v)}${est?' (anslag)':''}"><span class="v ${i%2?'hide':''}" style="bottom:calc(${h}% + 4px)">${fmt(v)}${est?'*':''}</span><div class="c" style="height:${h}%;background:${y<=2021?SOL:STO};${est?'opacity:.6':''}"></div></div>`}).join('');
+ el.insertAdjacentHTML('afterend',`<div class="cyrs">${data.map(d=>`<span>'${String(d[0]).slice(2)}</span>`).join('')}</div>`)}
+cbars('ch-asyl',[[2013,11983],[2014,11480],[2015,31145],[2016,3460],[2017,3560],[2018,2655],[2019,2305],[2020,1386],[2021,1656],[2022,38000,1],[2023,41867],[2024,23382],[2025,17000]],v=>v>=10000?Math.round(v/1000)+'k':(v/1000).toFixed(1).replace('.',',')+'k',46000);
+cbars('ch-fatt',[[2013,8.6],[2014,9.4],[2015,10.0],[2016,10.3],[2017,10.7],[2018,11.3],[2019,11.7],[2020,11.7],[2021,11.3],[2022,10.6],[2023,9.9],[2024,10.2]],v=>v.toFixed(1).replace('.',','),13);
+
+const PSY=[
+ ['Asyl og flyktninger','Asylkrisen 2015 (31 145 søkere). Bredt forlik om 8 000 syriske kvoteflyktninger 2015–2017 og omfattende innstramminger. Laveste asyltall siden 1997 året etter.','Rundt 100 000 fordrevne og flyktninger siden 2022. Innstramminger fra 2024: trygge områder i Ukraina, kvoteflyktninger 1 000 → 200, menn 18–60 år ikke kollektiv beskyttelse (2026).','Søknader om beskyttelse: 1 656 (2021) → ca. 42 000 (2023) → ca. 17 000 (2025).'],
+ ['Integrering','Integreringsløftet (2018) og ny integreringslov (2021): kompetansekartlegging, mer formell utdanning i introduksjonsprogrammet.','Kortere og mer arbeidsrettet program for ukrainere, mer penger til kvalifisering (+770 mill. kr i 2025).','Sysselsatte to år etter bosetting: ukrainere 45 % (2024), syrere fra 2015-kullet 24 %.'],
+ ['Politi og trygghet','Nærpolitireformen (2015, vedtatt med Ap): færre og større enheter. Kritisert for sentralisering, særlig fra Sp.','Ingen tilsvarende reform. Vekt på lokalt politi og på kriminalitet blant barn og unge.','Siktede under 18 år steg jevnt fra 2015; i 2023 nesten 9 000, flest siden 2011 (Riksrevisjonen).']
+];
+document.getElementById('psytab').innerHTML=PSY.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+const PSY5=[
+ {gov:'sol',navn:'Solberg 2013–2021',pro:[
+  ['Kontroll etter asylkrisen','Innstramminger etter 2015 og raskt fall i ankomstene: året etter var asyltallet det laveste siden 1997.'],
+  ['Bredt forlik om kvoteflyktninger','8 000 syriske kvoteflyktninger i 2015–2017, vedtatt med bred støtte i Stortinget.'],
+  ['Mer kompetanse i integreringen','Integreringsløftet (2018) og ny integreringslov (2021) med kartlegging og mer formell utdanning.']],
+ con:[
+  ['Mistet kontrollen i 2015','Kritikere, blant dem Ap, mener regjeringen i en periode mistet kontroll ved Storskog-grensen.'],
+  ['Tregt inn i arbeid','Bare 24 % av syrerne fra 2015-kullet var i jobb to år etter bosetting.'],
+  ['Sentralisering av politiet','Sp mente nærpolitireformen fjernet politiet fra folks hverdag. Reformen ble vedtatt sammen med Ap.']]},
+ {gov:'sto',navn:'Støre 2021–2026',pro:[
+  ['Ukrainere raskere i jobb','Kortere og mer arbeidsrettet introduksjonsprogram; 45 % var i jobb to år etter bosetting.'],
+  ['Bosatte mange på kort tid','Kommunene har bosatt nærmere 100 000 ukrainere siden 2022, og antallet uten fastlege har likevel falt.'],
+  ['Innstramminger fra 2024','Trygge områder i Ukraina, færre kvoteflyktninger og ikke lenger kollektiv beskyttelse for menn 18–60 år (2026).']],
+ con:[
+  ['Rekordmange flyktninger','Norge tok imot flest ukrainere i Norden. Det har gitt press på kommunene og store utgifter.'],
+  ['Innstrammingene kom sent','Kritikere mener tiltakene burde kommet før 2024.'],
+  ['Mer ungdomskriminalitet','Antall siktede under 18 år var i 2023 det høyeste siden 2011.']]}
+];
+document.getElementById('psy5').innerHTML=PSY5.map(g=>`<div class="gov ${g.gov}"><h3>${g.navn}</h3><div class="sub p">Trekkes fram som styrker</div><ol class="list">${g.pro.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div></li>`).join('')}</ol><div class="sub m">Trekkes fram som svakheter</div><ol class="list">${g.con.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div></li>`).join('')}</ol></div>`).join('');
+
+const PSYG=[
+ ['Barnefamilier','Skoler, barnehager og helsetjenester i mange kommuner har tatt imot mange nye barn. Seks av ti barn i familier med vedvarende lavinntekt har innvandrerbakgrunn, så integreringen avgjør mye av utviklingen i barnefattigdommen.'],
+ ['Pensjonister','Bedre integrering gir flere i arbeid, men SSB finner at innvandring på lang sikt i liten grad endrer eldrebølgens belastning på offentlige finanser.'],
+ ['Unge','Konkurranse om inngangsjobber og leieboliger trekkes fram i debatten, men er lite tallfestet. Kriminaliteten blant barn og unge har økt siden 2015.'],
+ ['Næringsdrivende','Flyktninger og arbeidsinnvandrere dekker behov for arbeidskraft, særlig i salg, service og i distriktene. Fire av ti sysselsatte ukrainere jobber i salgs- og serviceyrker.'],
+ ['Uføre','Lite direkte berørt. Mange nye innbyggere gir mer press på Nav og kommunale tjenester, men hva det betyr for uføre, er lite tallfestet.']
+];
+document.getElementById('psygrp').innerHTML=PSYG.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+
+cbars('ch-vent',[[2013,74],[2014,72],[2015,69],[2016,60],[2017,59,1],[2018,59,1],[2019,60],[2020,63],[2021,61],[2022,66],[2023,73],[2024,74],[2025,66]],v=>String(v),82);
+const VEL=[
+ ['Sykehus og ventetid','Mål om kortere ventetid, pakkeforløp og fritt behandlingsvalg (2015). Ventetiden falt fra 74 dager (2013) til rundt 60 (2016–2019).','Avviklet fritt behandlingsvalg (2023), 6,2 mrd kr ekstra til sykehusene i 2023, «ventetidsløftet» fra 2024.','Pandemien ga etterslep. Ventetiden nådde 73–74 dager i 2023–2024 og falt til 66 i 2025.'],
+ ['Fastlege og helsetilgang','Handlingsplan for allmennlegetjenesten (2020). Flere lister uten lege mot slutten av perioden.','Over 1 mrd kr ekstra til fastlegeordningen, nytt pasienttilpasset basistilskudd (2023).','Uten fastlege: 217 000 (mars 2023) → 92 773 (september 2026), laveste siden 2020.'],
+ ['Psykisk helse','Strategien Mestre hele livet (2017–2022). Opptrappingsplan for barn og unges psykiske helse (2019–2024), etter forslag fra KrF; 170 mill. kr ekstra i 2021.','Opptrappingsplan for psykisk helse 2023–2033 med minst 3 mrd kr mer over ti år. Mål: 25 % færre selvrapporterte plager blant unge.','Unges plager økte fra rundt 2011 til 2023, mest blant jenter. Fra 2023 til 2025 falt skåren fra 7,7 til 7,4.'],
+ ['Eldre og ensomhet','Eldrereformen Leve hele livet (2018–2023): aktivitet og fellesskap, mat og måltider, helsehjelp.','Bo trygt hjemme-reformen (2024–2028), bygger videre på Leve hele livet. Høyre kaller den «tapt tid».','Begge reformene er i stor grad kommunenes ansvar; effektene er vanskelige å måle.'],
+ ['Egenandeler','Egenandelstak 1 og 2 slått sammen til ett tak på 2 460 kr (2021).','Taket økt til 2 921 kr (2022) og 3 278 kr (2026). Barn under 18 år fritatt fra august 2026.','Om lag 1,6 millioner fikk frikort i 2020.'],
+ ['Skole og barnehage','Lærernorm (2018, KrF), bemanningsnorm og skjerpet pedagognorm i barnehagen (2018).','Normene videreført. Billigere barnehage og gratis SFO-timer.','Høyre og KS har senere tatt til orde for mer lokal frihet i normene.'],
+ ['Barnevern','Barnevernsreformen vedtatt (i kraft 2022): mer ansvar til kommunene. Bruk av både ideelle og kommersielle institusjoner.','Mål om å fase ut kommersielle aktører. Statlig kapasitet ble ikke bygd raskt nok, og det ble dyre enkeltkjøp; Støre har selv sagt at det ikke fungerte.','Brudd på bistandsplikten og kritikk fra Riksrevisjonen.'],
+ ['Finansiering','Offentlige utgifter økte fra 56,4 til 59,9 % av fastlands-BNP (2013–2019). Oljepengebruk 236 mrd kr (2019) og 397 mrd kr (2021, pandemi).','Oljepengebruk 579 mrd kr i 2026, rundt 2,7 % av fondet. Fondet har vokst kraftig.','Begge holder seg under handlingsregelens 3 %. Kritikere mener bruken er for høy.']
+];
+document.getElementById('veltab').innerHTML=VEL.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+const VEL5=[
+ {gov:'sol',navn:'Solberg 2013–2021',pro:[
+  ['Kortere ventetider','Ventetiden falt med rundt 14 dager fra 2013 til 2016–2019.'],
+  ['Flere voksne i skole og barnehage','Lærernorm, bemanningsnorm og skjerpet pedagognorm fra 2018.'],
+  ['Planer for rus og unges psykiske helse','Opptrappingsplan for rusfeltet (2,4 mrd kr over fem år) og egen plan for barn og unge. Fritt behandlingsvalg ga flere plasser i rus og psykisk helse.']],
+ con:[
+  ['Lite effekt av fritt behandlingsvalg','Evalueringen fant liten effekt på ventetidene og svakere kostnadskontroll i sykehusene.'],
+  ['Fastlegekrisen vokste','Flere stod uten fastlege mot slutten av perioden.'],
+  ['Dyrere barnehage','Maksprisen økte mer enn prisveksten: 7,7 % reell økning bare fra 2013 til 2017 (SSB).']]},
+ {gov:'sto',navn:'Støre 2021–2026',pro:[
+  ['Tiårig plan for psykisk helse','Minst 3 mrd kr mer til 2033, med konkrete mål for unge.'],
+  ['Fastlegedekningen bedret','Antallet uten fastlege mer enn halvert siden 2023, selv med mange nye innbyggere.'],
+  ['Billigere for barnefamilier','Makspris 1 200 kr i barnehagen, gratis SFO-timer og egenandelsfritak for barn under 18 år.']],
+ con:[
+  ['Rekordlange ventetider','73–74 dager i 2023–2024, det høyeste på over ti år.'],
+  ['Krise i barnevernet','Utfasingen av kommersielle aktører gikk foran oppbyggingen av offentlige plasser og ga dyre enkeltkjøp.'],
+  ['Mindre valgfrihet og høyere egenandeler','Fritt behandlingsvalg er avviklet, og egenandelstaket har økt mer enn prisene. Mental Helse mener opptrappingsplanen er for liten.']]}
+];
+document.getElementById('vel5').innerHTML=VEL5.map(g=>`<div class="gov ${g.gov}"><h3>${g.navn}</h3><div class="sub p">Trekkes fram som styrker</div><ol class="list">${g.pro.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div></li>`).join('')}</ol><div class="sub m">Trekkes fram som svakheter</div><ol class="list">${g.con.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div></li>`).join('')}</ol></div>`).join('');
+const VELG=[
+ ['Barnefamilier','Flere lærere og voksne i skole og barnehage (normer fra 2018), men dyrere barnehage. Kortere ventetid i spesialisthelsetjenesten.','Billigere barnehage og SFO, egenandelsfritak til 18 år, men problemer med plasser i institusjonsbarnevernet.'],
+ ['Pensjonister','Lavere tak for dem med høyest helseutgifter (2021), kortere ventetid, valg av private behandlingssteder. Eldrereformen Leve hele livet.','Høyere egenandelstak, lange ventetider i 2023–2024, men bedre fastlegetilgang og fallende ventetid i 2025. Bo trygt hjemme-reformen.'],
+ ['Unge','Opptrappingsplan for barn og unges psykiske helse (2019–2024). Unges psykiske plager økte gjennom perioden.','Tiårig plan med mål om færre plager blant unge, billigere tannhelse for unge voksne. Plagene har flatet ut eller falt litt siden 2023.'],
+ ['Næringsdrivende','Mer rom for private helse- og velferdsleverandører gjennom fritt behandlingsvalg og anbud.','Mindre rom for kommersielle aktører i sykehus og barnevern. Lange ventetider påvirker sykefraværet i alle bedrifter.'],
+ ['Uføre','Samlet egenandelstak (2021) skjermet dem med store helseutgifter, og ventetidene falt i første del av perioden.','Høyere egenandelstak, men bedre fastlegetilgang, fallende ventetid i 2025 og en tiårig plan for psykisk helse.']
+];
+document.getElementById('velgrp').innerHTML=VELG.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+
+cbars('ch-led',[[2013,2.6],[2014,2.8],[2015,2.9],[2016,3.0],[2017,2.7],[2018,2.4],[2019,2.3],[2020,5.0],[2021,3.2],[2022,1.8],[2023,1.8],[2024,2.0],[2025,2.1]],v=>v.toFixed(1).replace('.',','),5.6);
+cbars('ch-minp',[[2013,249],[2014,252],[2015,250],[2016,253],[2017,255],[2018,256],[2019,261],[2020,265],[2021,276],[2022,270],[2023,283],[2024,282],[2025,290],[2026,301,1]],v=>String(v),320);
+const SVA=[
+ ['Arbeidsledige','Ferietillegget i dagpengene fjernet fra 2015 og erstattet med rett til fire ukers ferie med dagpenger for langtidsledige. Etter krav fra Stortinget fikk de ledige et midlertidig ferietillegg for 2020 (maks 25 000 kr).','Ferietillegget er gjeninnført (utbetalt igjen i 2024 for 2023). Barnetillegget i dagpenger og AAP er 36 kr per barn per dag fra 2024.','Helt ledige: 2,6 % (2013) → 3,0 % (2016, etter oljeprisfallet) → 5,0 % (2020) → 1,8 % (2022–2023) → 2,1 % (2025).'],
+ ['AAP-mottakere','Fra 2018: maks tre år på AAP, strengere krav for forlengelse og et karensår uten AAP etterpå. Fra 2020: lavere minstesats for dem under 25 år, og ung ufør-tillegget ble fjernet.','Karensåret fjernet og forlengelse gjort lettere fra juli 2022; makstiden på tre år er beholdt. Den lave satsen for unge er beholdt (om lag 170 000 mot 250 000 kr i 2025). Nytt ungdomsprogram fra 2025.','Frisch-senteret fant at flere unge AAP-mottakere trengte sosialhjelp i tillegg etter 2020. Nav finner mer arbeid og utdanning blant mottakerne etter endringen i 2022.'],
+ ['Uføre','Uførereformen (vedtatt 2011, innført 2015) ga skatt som på lønn og høyere bruttoytelse. Fra 2016 kunne uføretrygd og barnetillegg til sammen ikke overstige 95 % av inntekten før uførhet (budsjettforlik med KrF og Venstre).','95 %-taket fjernet etter budsjettforlik med SV (taket gjaldt 2016–2022). Regjeringen foreslår nå et fast, standardisert barnetillegg fra 2027, med tre års overgang. Den sier det er budsjettnøytralt; SV mener det gjeninnfører et kutt.','374 900 uføre i 2025. Unge 18–29 år på uføretrygd: 1,3 % (2013) → 2,7 % (2025). Veksten har stoppet opp etter pandemien.'],
+ ['Minstepensjonister','Flere ekstra økninger for enslige (2016, 2017, 2019, 2020 og 2021), ofte etter krav fra støttepartiene. Grunnpensjonen for gifte og samboende økt fra 85 til 90 % av G.','+6 000 kr i 2025 og +8 000 kr i 2026 (etter krav fra Rødt i revidert budsjett), i tillegg til trygdeoppgjøret. Skattefradraget er økt slik at minstepensjonen for enslige fortsatt er skattefri.','Minstepensjon for enslige i 2026-kroner: 249 000 (2013) → 276 000 (2021) → 301 000 (2026).'],
+ ['Sosialhjelp og lavinntekt','Aktivitetsplikt for sosialhjelpsmottakere under 30 år (2017). Høyere barnetrygd for de minste fra 2020–2021, men det var opp til kommunene om barnetrygden ble trukket fra sosialhjelpen.','Barnetrygden holdes utenfor sosialhjelpen fra 1. september 2022 (forlik med SV). Bostøtten ble midlertidig utvidet i 2022–2023 under strømkrisen, med høyere inntektsgrense og uten formuesregler.','Barn i vedvarende lavinntekt: 8,6 % → 11,7 % (2019–2020) → 10,2 % (2024). Sosialhjelpsmottakere: ca. 123 000 i alderen 18–66 år (2014) og 166 400 i alt (2024). Tre firedeler av økningen etter 2021 skyldes ukrainske flyktninger.'],
+ ['Bostedsløse','Nasjonal strategi Bolig for velferd (2014–2020). Antallet bostedsløse falt fra 6 259 (2012) til 3 909 (2016) og 3 325 (2020).','Antallet økte til 4 197 i 2025, og rundt 500 barn var bostedsløse, dobbelt så mange som i 2020. Regjeringen inviterte kommuner og organisasjoner til et samarbeid mot bostedsløshet i 2026.','Forskerne peker på flyktninger fra Ukraina, dyrtid og et tregt boligmarked som mulige forklaringer på økningen.'],
+ ['Rus og overdoser','Nasjonal overdosestrategi fra 2014 og opptrappingsplan for rusfeltet. Rusreformen fikk ikke flertall i 2021.','Forebyggings- og behandlingsreform og ny handlingsplan mot overdoser. Lovendringene om mindre mengder til eget bruk er ikke satt i kraft.','Overdosedødsfall per 100 000 innbyggere: 4,7 (2013) → 7,1 (2023). Antallet falt fra 391 (2023) til 313 (2025).'],
+ ['Personer med funksjonsnedsettelse','Inkluderingsdugnaden (2018): mål om at minst 5 % av nyansatte i staten skulle ha nedsatt funksjonsevne eller hull i CV-en.','Strategi for likestilling av personer med funksjonsnedsettelse 2026–2032.','SSBs arbeidsmarkedsstatistikk for gruppen har vært mangelfull, så utviklingen er vanskelig å måle.']
+];
+document.getElementById('svatab').innerHTML=SVA.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+const SVA5=[
+ {gov:'sol',navn:'Solberg 2013–2021',pro:[
+  ['Færre bostedsløse','Antallet nesten halvert fra 2012 til 2020.'],
+  ['Minstepensjonen løftet','Om lag 11 % realvekst for enslige minstepensjonister, gjennom flere ekstra økninger.'],
+  ['Arbeidslinja','Innstrammingene i AAP skulle gi raskere avklaring. Også Støre-regjeringen pekte på at langt færre ble gående på AAP ut over makstiden etter 2018.']],
+ con:[
+  ['Flere fattige barn','Andelen barn i vedvarende lavinntekt økte fra 8,6 til 11,7 %.'],
+  ['Hardere for syke og ledige','Karensår i AAP, lavere AAP for unge, kutt i uføres barnetillegg og ferietillegget fjernet. Forskere ved OsloMet fant at 6–8 % av dem som nådde makstiden i 2018–2020, havnet i karensåret.'],
+  ['Flere unge uføre og flere overdoser','Andelen unge på uføretrygd nesten doblet seg, og overdoseraten steg.']]},
+ {gov:'sto',navn:'Støre 2021–2026',pro:[
+  ['Mykere sikkerhetsnett','Karensåret fjernet, ferietillegget tilbake, taket på uføres barnetillegg fjernet og barnetrygden holdt utenfor sosialhjelpen.'],
+  ['Lav ledighet og høyere minstepensjon','Ledigheten har ligget rundt 2 %, minstepensjonen er økt to år på rad, og bostøtten ble utvidet under strømkrisen.'],
+  ['Færre overdosedødsfall','Fra 391 i 2023 til 313 i 2025. Barnefattigdommen falt fram til 2023.']],
+ con:[
+  ['Flere bostedsløse','Opp fra 3 325 til 4 197, og dobbelt så mange barn.'],
+  ['Flere på sosialhjelp','166 400 mottakere i 2024, mest på grunn av ukrainske flyktninger. Andelen med vedvarende lavinntekt økte igjen i 2024.'],
+  ['Halvveis reversering','Makstiden og den lave AAP-satsen for unge er beholdt, og regjeringen vil legge om uføres barnetillegg. Høyre mener på sin side at oppmykingen gjør at for mange unge blir værende på trygd.']]}
+];
+document.getElementById('sva5').innerHTML=SVA5.map(g=>`<div class="gov ${g.gov}"><h3>${g.navn}</h3><div class="sub p">Trekkes fram som styrker</div><ol class="list">${g.pro.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div></li>`).join('')}</ol><div class="sub m">Trekkes fram som svakheter</div><ol class="list">${g.con.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div></li>`).join('')}</ol></div>`).join('');
+
+const SVAG=[
+ ['Barnefamilier (på sosialhjelp)','Barnetrygden for de minste økte, men mange kommuner trakk den fra sosialhjelpen.','Barnetrygden skal ikke regnes med når sosialhjelpen utmåles, og den er økt videre.'],
+ ['Pensjonister (enslig minstepensjonist)','Fra om lag 249 000 til 276 000 kr i året (2026-kroner), altså rundt 27 000 kr mer i kjøpekraft.','Fra 276 000 til 301 000 kr, rundt 25 000 kr mer. Minstepensjonen er fortsatt skattefri.'],
+ ['Unge (under 25 år på AAP)','Lavere minstesats fra 2020 og et karensår uten ytelse dersom man ikke var avklart etter tre år.','Ikke lenger karensår, og lettere å få forlenget. Den lave satsen for unge gjelder fortsatt.'],
+ ['Næringsdrivende','Selvstendige og frilansere fikk en egen kompensasjonsordning gjennom Nav under pandemien (2020).','Lite direkte berørt av endringene i sikkerhetsnettet.'],
+ ['Uføre (med barn)','Fra 2016 kunne barnetillegget bli kraftig redusert av 95 %-taket. Nav anslår at 3 500–4 000 AAP-mottakere hvert år i 2016–2018 ville få lavere barnetillegg som uføre. Andelen unge uføre økte kraftig.','Taket er fjernet. Foreslått nytt fast barnetillegg fra 2027 kan gi mindre til dem med lavest inntekt, men mer til dem som jobber ved siden av. Andelen unge uføre har flatet ut.'],
+ ['I tillegg: langtidsledige','Ikke lenger ferietillegg fra 2015, men rett til fire ukers ferie med dagpenger.','Ferietillegget er tilbake for dem som har gått på dagpenger mer enn åtte uker i løpet av året.']
+];
+document.getElementById('svagrp').innerHTML=SVAG.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
+
+
+const SLOS=[
+ {gov:'sol',navn:'Solberg 2013–2021',sub:'Kritisert av Ap, Sp, SV og Rødt',items:[
+  ['Skattekutt til dem med mest','Opposisjonen mente kuttene i formuesskatten var penger fellesskapet gikk glipp av, og at de ble betalt med høyere avgifter for vanlige folk. SSB fant at skattesystemet ble noe mindre omfordelende fra 2013 til 2019.','Skatter og avgifter kuttet med over 30 mrd kr fram til 2021','Ap, SV, LO','Regjeringen mente lavere formuesskatt styrker norsk eierskap og arbeidsplasser. Ap beholdt det meste av kuttene i inntektsskatten.'],
+  ['Regionreformen','Sammenslåingen av fylker mot fylkestingenes vilje ble kalt kostbar og unødvendig. Sp mente det var brukt «ufattelig mange millioner» på prosessene.','225 mill. kr i statlig kompensasjon for engangskostnader; Sp anslo minst 250 mill. kr bare i Viken','Sp, SV, Ap','Regjeringen mente større regioner ville gi sterkere fagmiljøer og bedre tjenester over tid.'],
+  ['Nytt regjeringskvartal','Prisen økte kraftig under planleggingen, og Sp stemte mot byggetrinn 1.','Fra anslått 15–16 mrd kr (2017) til 36,5 mrd kr (P85) for hele prosjektet; byggetrinn 1: 20,5 mrd kr','Sp','Prosjektet bygger på sikkerhetskrav etter 22. juli. Byggetrinn 1 ble ferdig i tide og ventes å ende om lag 2,5 mrd kr under kostnadsrammen. Støre har videreført det.'],
+  ['Helseplattformen i Midt-Norge','Journalsystemet ble vedtatt i 2019, og flertallet av H, Frp og V bevilget penger det året. Riksrevisjonen kalte innføringen «sterkt kritikkverdig».','Om lag 6,7 mrd kr så langt; driften om lag 500 mill. kr dyrere i året enn beregnet','Riksrevisjonen, Rødt, Sp','Beslutningen ble tatt av Helse Midt-Norge etter en åpen konkurranse. Både Ap og Sp har vært med på å videreføre prosjektet.'],
+  ['Akson (felles kommunal journal)','Riksrevisjonen fant brudd på anskaffelsesregelverket og svak styring i Direktoratet for e-helse. Prosjektet ble lagt ned.','Over en halv milliard kroner brukt før nedleggelse; hele prosjektet var anslått til 22 mrd kr i samfunnsøkonomisk kostnad','Riksrevisjonen, kontrollkomiteen','Den eksterne kvalitetssikringen konkluderte med at prosjektet ville være samfunnsøkonomisk lønnsomt hvis nok kommuner ble med.'],
+  ['Jernbanereformen','Oppsplittingen i Bane NOR, Jernbanedirektoratet, Entur og Norske tog ble kritisert for å gi mer byråkrati; antallet direktører i sektoren nesten tredoblet seg.','Ikke samlet tallfestet','Ap, Sp, SV','Frp kaller reformen en suksess, og Høyre mener konkurranse ga bedre togtilbud. Reformen skulle gi klarere roller og mer jernbane per krone.'],
+  ['Fritt behandlingsvalg','Evalueringen fant at ordningen i liten grad kortet ventetidene og svekket sykehusenes kostnadskontroll.','515 mill. kr i 2021 og 659 mill. kr i 2022','Ap, Sp','Nesten 60 000 pasienter brukte ordningen, og de fikk kortere ventetid, særlig innen rus og psykisk helse.'],
+  ['Konsulenter og IT i politiet','Sp mente pengene gikk til byråkrati og konsulenter mens patruljene ble salderingspost.','Om lag 6 mrd kr på konsulenter i politiet (Sp); 3,7 mrd kr til IT i 2014–2022 uten plan for gamle systemer (Riksrevisjonen)','Sp','Politidekningen og budsjettene økte. Nærpolitireformen ble vedtatt sammen med Ap.'],
+  ['Koronastøtten til næringslivet','Rødt mente ordningene beriket store eiere. Riksrevisjonen fant at Nav manglet kontroller mot feilutbetalinger og misbruk.','Om lag 10 mrd kr til 43 000 virksomheter i 2020','Rødt','Ordningene ble vedtatt i bredt samarbeid i Stortinget og var raske: 90 % av søknadene i kompensasjonsordningen ble behandlet innen en uke.'],
+  ['Stort regjeringsapparat','Sp-leder Vedum kritiserte at statsministeren hadde sju statssekretærer mens etatene ble bedt om å kutte.','Opptil 92 politikere i regjeringsapparatet med fire partier','Sp','En flerpartiregjering trenger flere politikere for å samordne. Apparatet ble senere enda større under Støre.']]},
+ {gov:'sto',navn:'Støre 2021–2026',sub:'Kritisert av H, Frp, V og KrF',items:[
+  ['Rekordhøy oljepengebruk','Høyre og Venstre mener pengebruken presser renten og at regjeringen ikke prioriterer. Frp sier Støre har økt pengebruken med rundt 700 mrd kr.','579 mrd oljekroner i 2026, mot 460 mrd kr i forslaget for 2025','H, V, Frp','Ap og Sp har pekt på at Høyres egne alternative budsjetter bruker nesten like mye oljepenger.'],
+  ['Norgespris på strøm','Høyre kalte det «en strømstøtte uten kostnadsoverslag», og flere advarte om at den svekker strømsparingen.','15,4 mrd kr i 2026 (revidert budsjett), opp fra 9,1 mrd kr','H','Regjeringen mener den gir forutsigbarhet. Stoltenberg viser til at strømstøtte i prinsippet har hatt nesten enstemmig støtte.'],
+  ['Oppløsningen av fylker og kommuner','Høyre kalte det «sløseri» å reversere en reform samtidig som regjeringen ba om kutt.','Minst 1,2 mrd kr (Høyres anslag); regjeringen anslo 550–640 mill. kr for fylkene','H','Fylkene søkte selv om oppløsning. Finansministeren mente det var billigere enn å bygge nytt fylkeshus til Viken for rundt 1 mrd kr.'],
+  ['Konsulentbruken økte','Hurdalsplattformen lovet å kutte konsulentbruken, men den har holdt seg høy.','12,7 mrd kr i 2024 (statlige virksomheter); 37,8 mrd kr i 2023 med bredere definisjon','H','Bruken falt med 0,5 mrd kr fra 2023 til 2024. Mye skyldes store forsvars- og IT-prosjekter.'],
+  ['Morrow Batteries','Batterifabrikken i Arendal gikk konkurs i 2026, og Frp vil ha en kontrollsak om statens tap.','1,5 mrd kr i lån fra Innovasjon Norge, 202 mill. kr i tilskudd og 542 mill. kr fra Siva til fabrikkbygget','Frp, Rødt','Industrisatsing innebærer risiko. Prisene på batterier falt med nesten halvparten i 2022–2025 og rammet hele den europeiske bransjen.'],
+  ['Utfasing av private i barnevernet','En områdegjennomgang fant at Bufetat måtte kjøpe enkeltplasser fra kommersielle til mye høyere priser fordi de statlige plassene ikke kom raskt nok.','Ikke samlet tallfestet','H, Frp','Regjeringen mener barnevernet ikke skal drives for profitt, og vil bygge ut offentlige og ideelle plasser.'],
+  ['Billig barnehage og SFO for alle','KrF og andre mener det er lite treffsikkert at familier med høy inntekt får samme rabatt, mens mange med lav inntekt allerede hadde gratis kjernetid.','Flere milliarder kroner i året (se topp 5)','KrF, H, V','Universelle ordninger når alle og gjør det lettere å jobbe. Barnefattigdommen falt i flere år etter 2020.'],
+  ['Rekordmange politikere i regjeringen','Frp kalte det løftebrudd da antallet passerte 94, etter at Vedum hadde lovet færre statsråder og statssekretærer.','94 politikere i regjeringsapparatet','Frp, H','Økningen kom blant annet da det ble opprettet et eget digitaliserings- og forvaltningsdepartement.'],
+  ['Gratis og billigere ferjer','Høyre og Venstre har villet fjerne ordningen, og Ap-regjeringen foreslo selv å kutte den etter valget i 2025 før den snudde.','Om lag 0,9 mrd kr i året for riksveiferjene','H, V','Regjeringen og Sp mener ferjen er en del av veien, og at ordningen gir lavere kostnader for folk og næringsliv langs kysten.'],
+  ['Bistand, klima og byråkrati','Frp mener sløsingen fortsetter på bistand, innvandring, dyre klimaprosjekter og byråkrati mens kjerneoppgavene kuttes.','Ikke samlet tallfestet','Frp','Påstanden er ikke tallfestet samlet. Regjeringen viser til internasjonale forpliktelser og klimamål.']]}
+];
+document.getElementById('slos').innerHTML=SLOS.map(g=>`<div class="gov ${g.gov}"><h3>${g.navn}</h3><div class="sub m">${g.sub}</div><ol class="list">${g.items.map(x=>`<li><b>${x[0]}</b><div>${x[1]}</div><div class="cost">Kostnad: <em>${x[2]}</em></div><div class="chips"><span class="chip m">Kritisert av: ${x[3]}</span></div><div class="then"><b style="display:inline;font-size:14px">Svar:</b> ${x[4]}</div></li>`).join('')}</ol></div>`).join('');
+
+drawTabs();drawForm();drawAll();
+}
+</script>
+</body>
+</html>
